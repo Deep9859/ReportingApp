@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>SEDL.ico</ApplicationIcon>
+    <AssemblyName>ReportingApp</AssemblyName>
+    <RootNamespace>ReportingApp</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SQL Server connectivity -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.0" />
+
+    <!-- Excel export via ClosedXML -->
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+
+    <!-- PDF generation via QuestPDF -->
+    <PackageReference Include="QuestPDF" Version="2026.2.3" />
+
+    <!-- Email via MailKit -->
+    <PackageReference Include="MailKit" Version="4.15.1" />
+    <PackageReference Include="MimeKit" Version="4.15.1" />
+
+    <!-- DPAPI encryption (System.Security.Cryptography.ProtectedData) -->
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.4" />
+
+    <!-- JSON serialization for TrendSettings -->
+    <PackageReference Include="System.Text.Json" Version="9.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="SEDL.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="SEDL.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <Resource Include="SEDL.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,116 @@
+<Window x:Class="ReportingApp.Views.TrendConfigureWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SED - Configure Trends" Height="700" Width="920"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+        MinHeight="500" MinWidth="750" Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#080c1a" Padding="20,14">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Trends Configuration" Foreground="#e8f0ff"
+                           FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+                <TextBlock Text="Connect SQL Server and configure trend sensors"
+                           Foreground="#2a4060" FontSize="11" HorizontalAlignment="Center"
+                           Margin="0,3,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- SQL Connection Panel -->
+        <Border Grid.Row="1" Background="#0c1224" Padding="20,12">
+            <StackPanel>
+                <!-- Row 1: Server + DB + Table + Buttons -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Server" FontWeight="Bold" Foreground="#e8f0ff" FontSize="11" Margin="0,0,0,4"/>
+                        <Border BorderBrush="#162040" BorderThickness="1" CornerRadius="4">
+                            <TextBox x:Name="txtServer" Height="30" FontSize="12" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                        <TextBlock Text="Database" FontWeight="Bold" Foreground="#e8f0ff" FontSize="11" Margin="0,0,0,4"/>
+                        <Border BorderBrush="#162040" BorderThickness="1" CornerRadius="4">
+                            <TextBox x:Name="txtDatabase" Height="30" FontSize="12" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                        <TextBlock Text="Table Name" FontWeight="Bold" Foreground="#e8f0ff" FontSize="11" Margin="0,0,0,4"/>
+                        <Border BorderBrush="#162040" BorderThickness="1" CornerRadius="4">
+                            <TextBox x:Name="txtTable" Height="30" FontSize="12" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <Button Grid.Column="3" Content="Verify" Width="75" Height="30" Margin="5,15,0,0"
+                            Background="#1a4a3a" Foreground="#e8f0ff" BorderThickness="0"
+                            FontSize="11" FontWeight="Bold" Click="BtnVerify_Click" Cursor="Hand"/>
+                    <Button Grid.Column="4" Content="Load Table" Width="90" Height="30" Margin="5,15,0,0"
+                            Background="#60a5fa" Foreground="#e8f0ff" BorderThickness="0"
+                            FontSize="11" FontWeight="Bold" Click="BtnLoadTable_Click" Cursor="Hand"/>
+                    <TextBlock Grid.Column="5" x:Name="lblStatus" Text="" Foreground="#9ece6a" FontSize="10"
+                               FontWeight="Bold" Margin="8,18,0,0" MaxWidth="160"/>
+                </Grid>
+
+                <!-- Row 2: Auth -->
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="Auth:" FontWeight="Bold" Foreground="#565f89" FontSize="10" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <RadioButton x:Name="rbWinAuth" Content="Windows" IsChecked="True"
+                                 Foreground="#e8f0ff" FontWeight="Bold" FontSize="10" Margin="0,0,12,0"
+                                 Checked="RbAuth_Checked"/>
+                    <RadioButton x:Name="rbSqlAuth" Content="SQL Login"
+                                 Foreground="#e8f0ff" FontWeight="Bold" FontSize="10"
+                                 Checked="RbAuth_Checked"/>
+                    <TextBlock x:Name="lblUsername" Text="  User:" FontWeight="Bold" Foreground="#565f89" FontSize="10" VerticalAlignment="Center" Margin="15,0,4,0" Visibility="Collapsed"/>
+                    <Border x:Name="borderUsername" BorderBrush="#162040" BorderThickness="1" CornerRadius="4" Width="110" Visibility="Collapsed">
+                        <TextBox x:Name="txtUsername" Height="26" FontSize="11" BorderThickness="0" Padding="6,0" VerticalContentAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="lblPassword" Text="  Pass:" FontWeight="Bold" Foreground="#565f89" FontSize="10" VerticalAlignment="Center" Margin="10,0,4,0" Visibility="Collapsed"/>
+                    <Border x:Name="borderPassword" BorderBrush="#162040" BorderThickness="1" CornerRadius="4" Width="110" Visibility="Collapsed">
+                        <PasswordBox x:Name="txtPassword" Height="26" FontSize="11" BorderThickness="0" Padding="6,0" VerticalContentAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Sensor Grid -->
+        <Border Grid.Row="2" Margin="15,0,15,10" BorderBrush="#162040" BorderThickness="1"
+                Background="#0c1224" CornerRadius="4">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <Grid x:Name="gridSensors" Margin="0"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="3" Background="#0a1020" BorderBrush="#162040" BorderThickness="0,1,0,0" Padding="20,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock x:Name="lblFooter" Text="" Foreground="#2a4060" FontSize="10" Margin="0,0,20,0" VerticalAlignment="Center"/>
+                <Button Content="Save &amp; Apply" Width="140" Height="36" Margin="0,0,12,0"
+                        Background="#60a5fa" Foreground="#E0E8F0" BorderThickness="0"
+                        FontSize="13" FontWeight="Bold" Click="BtnSave_Click" Cursor="Hand"/>
+                <Button Content="Cancel" Width="90" Height="36" Background="#0c1224" Foreground="#e8f0ff"
+                        FontWeight="Bold" BorderThickness="0" FontSize="13"
+                        Click="BtnCancel_Click" Cursor="Hand"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

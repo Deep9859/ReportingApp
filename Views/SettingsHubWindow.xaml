@@ -1,0 +1,420 @@
+<Window x:Class="ReportingApp.SettingsHubWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SED - Settings" Height="620" Width="640"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#0a1020" Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="TabHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Padding" Value="0,2"/>
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#e8f0ff"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#8ab0e0"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="BtnGreen" TargetType="Button">
+            <Setter Property="Background" Value="#60a5fa"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#1A6B32"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#36A05A"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="BtnNavy" TargetType="Button" BasedOn="{StaticResource BtnGreen}">
+            <Setter Property="Background" Value="#080c1a"/>
+            <Setter Property="Foreground" Value="#8ab0e0"/>
+            <Setter Property="BorderBrush" Value="#1A3A5C"/>
+        </Style>
+        <Style x:Key="BtnGray" TargetType="Button" BasedOn="{StaticResource BtnGreen}">
+            <Setter Property="Background" Value="#162040"/>
+            <Setter Property="Foreground" Value="#1A3050"/>
+            <Setter Property="BorderBrush" Value="#162040"/>
+        </Style>
+        <Style x:Key="BtnRed" TargetType="Button" BasedOn="{StaticResource BtnGreen}">
+            <Setter Property="Background" Value="#f472b6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#992222"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="46"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" Background="#080c1a" BorderBrush="#162040" BorderThickness="0,0,0,2">
+            <Grid Margin="16,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/SEDL.png" Height="32" Width="64"
+                           RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,12,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="SETTINGS" Foreground="#34d399" FontSize="15"
+                                   FontWeight="Bold" FontFamily="Segoe UI"/>
+                        <TextBlock Text="Password verified — full access" Foreground="#2a4060"
+                                   FontSize="9" FontFamily="Segoe UI"/>
+                    </StackPanel>
+                </StackPanel>
+                <!-- Access badge -->
+                <Border CornerRadius="3" Padding="8,3" Background="#0c1224"
+                        BorderBrush="#162040" BorderThickness="1"
+                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="6" Height="6" Fill="#34d399" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="All settings unlocked" Foreground="#34d399"
+                                   FontSize="9" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- TAB CONTROL -->
+        <TabControl x:Name="tabSettings" Grid.Row="1" Margin="0"
+                    Background="#0a1020" BorderThickness="0" Padding="0">
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="Background" Value="#0e1428"/>
+                    <Setter Property="Foreground" Value="#8ab0e0"/>
+                    <Setter Property="FontSize" Value="11.5"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="FontFamily" Value="Segoe UI"/>
+                    <Setter Property="Padding" Value="12,6"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border x:Name="bd" Background="#0c1224"
+                                        BorderBrush="#162040" BorderThickness="1,1,1,0"
+                                        CornerRadius="4,4,0,0" Padding="12,6"
+                                        Margin="1,0,0,0" Cursor="Hand">
+                                    <ContentPresenter ContentSource="Header"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#0a1020"/>
+                                        <Setter TargetName="bd" Property="BorderBrush" Value="#60a5fa"/>
+                                        <Setter TargetName="bd" Property="BorderThickness" Value="1,2,1,0"/>
+                                        <Setter Property="Foreground" Value="#60a5fa"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#D4DEE6"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TabControl.Resources>
+
+            <!-- ═══ TAB 1: PASSWORD ═══ -->
+            <TabItem Header="Password">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="Change Password" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Current Password" Style="{StaticResource FieldLabel}"/>
+                        <PasswordBox x:Name="txtOldPassword" Height="32" Margin="0,0,0,12"/>
+                        <TextBlock Text="New Password" Style="{StaticResource FieldLabel}"/>
+                        <PasswordBox x:Name="txtNewPassword" Height="32" Margin="0,0,0,12"/>
+                        <TextBlock Text="Confirm New Password" Style="{StaticResource FieldLabel}"/>
+                        <PasswordBox x:Name="txtConfirmPassword" Height="32" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="lblPwdError" Text="" Foreground="#f472b6"
+                                   FontSize="11" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <Button Content="Change Password" Style="{StaticResource BtnGreen}"
+                                Width="160" HorizontalAlignment="Left" Click="BtnChangePassword_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ═══ TAB 2: SQL ═══ -->
+            <TabItem Header="SQL">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="Database Configuration" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="SQL Server Name" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="txtServer" Height="32" Margin="0,0,0,10"/>
+                        <TextBlock Text="Database Name" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="txtDatabase" Height="32" Margin="0,0,0,10"/>
+                        <TextBlock Text="Table / View Name" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="txtTable" Height="32" Margin="0,0,0,10"/>
+                        <TextBlock Text="Authentication" Style="{StaticResource FieldLabel}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <RadioButton x:Name="rbWinAuth" Content="Windows Auth" IsChecked="True"
+                                         FontSize="12" Margin="0,0,20,0" Checked="RbAuth_Checked"/>
+                            <RadioButton x:Name="rbSqlAuth" Content="SQL Server Auth"
+                                         FontSize="12" Checked="RbAuth_Checked"/>
+                        </StackPanel>
+                        <StackPanel x:Name="pnlSqlAuth" Visibility="Collapsed">
+                            <TextBlock Text="Username" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="txtUsername" Height="32" Margin="0,0,0,10"/>
+                            <TextBlock Text="Password" Style="{StaticResource FieldLabel}"/>
+                            <PasswordBox x:Name="txtSqlPassword" Height="32" Margin="0,0,0,10"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <Button Content="Test Connection" Style="{StaticResource BtnNavy}"
+                                    Margin="0,0,8,0" Click="BtnTestSql_Click"/>
+                            <Button Content="Save" Style="{StaticResource BtnGreen}"
+                                    Click="BtnSaveSql_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ═══ TAB 3: SHIFTS ═══ -->
+            <TabItem Header="Shifts">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="Shift Configuration" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Configure shift start times (24-hour format)"
+                                   Foreground="#2a4060" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <Border Background="#D4E4F0" BorderBrush="#3A6D90" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,10" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Shift A" FontWeight="Bold" FontSize="13" Foreground="#1E4A65" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Start:" FontWeight="Bold" Foreground="#8ab0e0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <ComboBox x:Name="cmbShiftAStart" Width="90" Height="30"/>
+                                </StackPanel>
+                                <TextBlock x:Name="lblShiftARange" Grid.Column="2" FontSize="11" Foreground="#2a4060" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="#0c1830" BorderBrush="#60a5fa" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,10" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Shift B" FontWeight="Bold" FontSize="13" Foreground="#1A6B32" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Start:" FontWeight="Bold" Foreground="#8ab0e0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <ComboBox x:Name="cmbShiftBStart" Width="90" Height="30"/>
+                                </StackPanel>
+                                <TextBlock x:Name="lblShiftBRange" Grid.Column="2" FontSize="11" Foreground="#2a4060" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="#F5E6C0" BorderBrush="#C08A18" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,10" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Shift C" FontWeight="Bold" FontSize="13" Foreground="#8B6914" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Start:" FontWeight="Bold" Foreground="#8ab0e0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <ComboBox x:Name="cmbShiftCStart" Width="90" Height="30"/>
+                                </StackPanel>
+                                <TextBlock x:Name="lblShiftCRange" Grid.Column="2" FontSize="11" Foreground="#2a4060" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Button Content="Save Shifts" Style="{StaticResource BtnGreen}"
+                                Width="120" HorizontalAlignment="Left" Margin="0,6,0,0"
+                                Click="BtnSaveShifts_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ═══ TAB 4: PREFERENCES ═══ -->
+            <TabItem Header="Preferences">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="App Preferences" Style="{StaticResource SectionTitle}"/>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Data Refresh Interval (sec)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="txtRefreshInterval" Height="32"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Data Retention (days)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="txtRetentionDays" Height="32"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Minimum 10 seconds. Default: 60 seconds."
+                                   Foreground="#2a4060" FontSize="9.5" Margin="0,0,0,14"/>
+                        <Button Content="Save Preferences" Style="{StaticResource BtnGreen}"
+                                Width="160" HorizontalAlignment="Left" Margin="0,0,0,14"
+                                Click="BtnSavePrefs_Click"/>
+                        <Border BorderBrush="#f472b6" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+                            <StackPanel>
+                                <Button Content="Reset All Settings to Default" Style="{StaticResource BtnRed}"
+                                        Width="260" HorizontalAlignment="Left" Click="BtnReset_Click"/>
+                                <TextBlock Text="Warning: This will reset ALL settings and close the app!"
+                                           Foreground="#f472b6" FontSize="10" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ═══ TAB 5: PAGE VISIBILITY ═══ -->
+            <TabItem Header="Pages">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="Page Visibility" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Toggle pages on/off. Hidden pages won't appear in sidebar."
+                                   Foreground="#2a4060" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,8" Margin="0,0,0,5">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="Live Data" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="tglLiveData" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,8" Margin="0,0,0,5">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="Trends" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="tglTrends" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,8" Margin="0,0,0,5">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="Custom Data" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="tglCustomData" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,8" Margin="0,0,0,5">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="Shift Report" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="tglShiftReport" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,8" Margin="0,0,0,5">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="Charts" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="tglCharts" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,8" Margin="0,0,0,5">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="Email Settings" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="tglEmail" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                                CornerRadius="3" Padding="14,8" Margin="0,0,0,5">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="Auto Report" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                                <ToggleButton x:Name="tglAutoReport" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Button Content="Save Visibility" Style="{StaticResource BtnGreen}"
+                                Width="140" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                Click="BtnSaveVisibility_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ═══ TAB 6: VALUE MODE ═══ -->
+            <TabItem Header="Value Mode">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="Value Selection Mode" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Select AVG or LAST value per column for shift reports"
+                                   Foreground="#2a4060" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Button Content="Set All AVG" Style="{StaticResource BtnNavy}"
+                                    Margin="0,0,8,0" Click="BtnSetAllAvg_Click"/>
+                            <Button Content="Set All LAST" Style="{StaticResource BtnGray}"
+                                    Click="BtnSetAllLast_Click"/>
+                        </StackPanel>
+                        <StackPanel x:Name="pnlValueColumns"/>
+                        <Button Content="Save Modes" Style="{StaticResource BtnGreen}"
+                                Width="120" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                Click="BtnSaveValueModes_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ═══ TAB 7: LOGS ═══ -->
+            <TabItem Header="Logs">
+                <Grid Margin="10,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="40"/>
+                    </Grid.RowDefinitions>
+                    <DataGrid Grid.Row="0" x:Name="dgLogs" AutoGenerateColumns="False"
+                              IsReadOnly="True" FontSize="11" HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#162040"
+                              CanUserSortColumns="True" Background="#0c1224" Foreground="#e8f0ff"
+                              RowBackground="#0e1428" AlternatingRowBackground="#0a1020"
+                              BorderBrush="#162040" BorderThickness="1.5">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#080c1a"/>
+                                <Setter Property="Foreground" Value="#8ab0e0"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding" Value="8,5"/>
+                                <Setter Property="BorderBrush" Value="#1A3A5C"/>
+                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Time" Binding="{Binding Timestamp, StringFormat='hh:mm:ss tt'}" Width="100"/>
+                            <DataGridTextColumn Header="Level" Binding="{Binding Level}" Width="70"/>
+                            <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="100"/>
+                            <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="Refresh" Style="{StaticResource BtnNavy}"
+                                Margin="0,0,8,0" Click="BtnRefreshLogs_Click"/>
+                        <Button Content="Clear Logs" Style="{StaticResource BtnGray}"
+                                Click="BtnClearLogs_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- FOOTER -->
+        <Border Grid.Row="2" Background="#0c1224" BorderBrush="#162040" BorderThickness="0,1,0,0" Padding="16,0">
+            <Button Content="Close" Style="{StaticResource BtnGray}"
+                    Width="90" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Click="BtnClose_Click"/>
+        </Border>
+    </Grid>
+</Window>

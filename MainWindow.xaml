@@ -1,0 +1,232 @@
+<Window x:Class="ReportingApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="SED Plant Reporting Dashboard" 
+        Height="720" 
+        Width="1280"
+        MinHeight="600" 
+        MinWidth="1024"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBg}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ═══ HEADER ═══ -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderBg}" Padding="15,3">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo and Title -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnToggleSidebar" Content="☰" Width="32" Height="32"
+                            Background="Transparent" Foreground="#7aa2f7" BorderThickness="0"
+                            FontSize="18" FontWeight="Bold" Cursor="Hand" Click="BtnToggleSidebar_Click"
+                            ToolTip="Toggle Navigation Menu" Margin="0,0,8,0"/>
+                    <Image Source="SEDL.png" Width="50" Height="50" Stretch="Uniform" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="SED Plant Reporting Dashboard" 
+                                   Foreground="{StaticResource TextPrimary}" 
+                                   FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="Spray Engineering Devices Ltd." 
+                                   Foreground="#6b7394" 
+                                   FontSize="10" FontWeight="Medium" Margin="0,1,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Date/Time -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="lblDate" Text="Loading..." 
+                               Foreground="{StaticResource TextMuted}" FontSize="11" 
+                               VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="lblClock" Text="00:00:00" 
+                               Foreground="{StaticResource TextPrimary}" FontSize="11" FontWeight="SemiBold" 
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ═══ MAIN CONTENT ═══ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="sidebarColumn" Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ═══ SIDEBAR NAVIGATION ═══ -->
+            <Border Grid.Column="0" Background="{StaticResource SidebarBg}" 
+                    BorderBrush="{StaticResource SidebarBorder}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Sidebar Header -->
+                    <Border Grid.Row="0" Background="#1a1b26" Padding="15,12" BorderBrush="#292e42" BorderThickness="0,0,0,1">
+                        <TextBlock Text="MAIN MENU" Foreground="#7aa2f7" 
+                                   FontSize="11" FontWeight="Bold"/>
+                    </Border>
+                    
+                    <!-- Navigation Buttons -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,15,0,0">
+
+                    <!-- Live Data Button -->
+                    <Button x:Name="BtnLiveData" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnLiveData_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📡" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Live Data" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Trends Button -->
+                    <Button x:Name="BtnTrends" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnTrends_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📈" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Trends" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Custom Data Button -->
+                    <Button x:Name="BtnCustomData" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnCustomData_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📋" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Custom Data" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Shift Report Button -->
+                    <Button x:Name="BtnShiftReport" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnShiftReport_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Shift Report" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Charts Button -->
+                    <Button x:Name="BtnCharts" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnCharts_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📉" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Charts" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Separator -->
+                    <Border Height="1" Background="{StaticResource BorderDark}" Margin="15,20"/>
+
+                    <!-- Auto Report Button -->
+                    <Button x:Name="BtnAutoReport" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnAutoReport_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🤖" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Auto Report" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Email Settings Button -->
+                    <Button x:Name="BtnEmailSettings" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnEmailSettings_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📧" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Email Settings" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Settings Button -->
+                    <Button x:Name="BtnSettings" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnSettings_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚙️" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Settings" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Separator -->
+                    <Border Height="1" Background="{StaticResource BorderDark}" Margin="15,20"/>
+
+                    <!-- About Us Button -->
+                    <Button x:Name="BtnAboutUs" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnAboutUs_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="ℹ️" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="About Us" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Connection Status at Sidebar Bottom -->
+                    <Border Grid.Row="2" Background="#141620" BorderBrush="#292e42" BorderThickness="0,1,0,0" Padding="12,10">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <Ellipse x:Name="sidebarSqlIndicator" Width="7" Height="7" Fill="#565f89" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="sidebarSqlStatus" Text="SQL: Disconnected" 
+                                           Foreground="#6b7394" FontSize="9" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="sidebarTrendIndicator" Width="7" Height="7" Fill="#565f89" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="sidebarTrendStatus" Text="Trend: Disconnected" 
+                                           Foreground="#6b7394" FontSize="9" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ═══ CONTENT FRAME ═══ -->
+            <Frame x:Name="contentFrame" Grid.Column="1" 
+                   NavigationUIVisibility="Hidden"
+                   Background="{StaticResource WindowBg}"/>
+        </Grid>
+
+        <!-- ═══ FOOTER ═══ -->
+        <Border Grid.Row="2" Background="{StaticResource FooterBg}" Padding="15,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Current Shift -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Shift: " Foreground="{StaticResource TextMuted}" FontSize="10"/>
+                    <TextBlock x:Name="footerShift" Text="Shift A" 
+                               Foreground="{StaticResource AccentGreen}" FontSize="10" FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <!-- Date/Time -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock x:Name="footerDate" Text="" 
+                               Foreground="{StaticResource TextMuted}" FontSize="10" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="footerClock" Text="" 
+                               Foreground="{StaticResource TextPrimary}" FontSize="10" FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <!-- Developed By -->
+                <TextBlock Grid.Column="2" Text="Developed by SED AUTOMATION TEAM" 
+                           Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"
+                           VerticalAlignment="Center" Margin="20,0,0,0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

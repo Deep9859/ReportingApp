@@ -1,0 +1,114 @@
+<Window x:Class="ReportingApp.PageVisibilityWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SED - Page Visibility" Height="480" Width="440"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#0a1020" Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#080c1a" BorderBrush="#162040" BorderThickness="0,0,0,2">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="PAGE VISIBILITY" Foreground="#34d399" FontSize="16"
+                           FontWeight="Bold" HorizontalAlignment="Center" FontFamily="Segoe UI"/>
+                <TextBlock Text="Show or hide dashboard pages" Foreground="#2a4060"
+                           FontSize="10" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="20,12">
+            <TextBlock Text="Toggle pages on/off. Hidden pages won't appear in sidebar."
+                       Foreground="#2a4060" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+            <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                    CornerRadius="3" Padding="14,10" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Live Data" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="tglLiveData" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                </Grid>
+            </Border>
+
+            <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                    CornerRadius="3" Padding="14,10" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Trends" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="tglTrends" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                </Grid>
+            </Border>
+
+            <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                    CornerRadius="3" Padding="14,10" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Custom Data" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="tglCustomData" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                </Grid>
+            </Border>
+
+            <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                    CornerRadius="3" Padding="14,10" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Shift Report" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="tglShiftReport" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                </Grid>
+            </Border>
+
+            <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                    CornerRadius="3" Padding="14,10" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Charts" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="tglCharts" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                </Grid>
+            </Border>
+
+            <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                    CornerRadius="3" Padding="14,10" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Email Settings" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="tglEmail" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                </Grid>
+            </Border>
+
+            <Border Background="#0e1428" BorderBrush="#162040" BorderThickness="1.5"
+                    CornerRadius="3" Padding="14,10" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Auto Report" FontWeight="Bold" FontSize="13" Foreground="#e8f0ff" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="tglAutoReport" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"/>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="#0c1224" BorderBrush="#162040" BorderThickness="0,1,0,0" Padding="15,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Content="Save" Width="100" Height="32" Margin="0,0,8,0"
+                        Style="{StaticResource PrimaryButtonStyle}" Click="BtnSave_Click"/>
+                <Button Content="Cancel" Width="90" Height="32"
+                        Style="{StaticResource SecondaryButtonStyle}" Click="BtnCancel_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

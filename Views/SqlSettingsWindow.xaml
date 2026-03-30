@@ -1,0 +1,111 @@
+<Window x:Class="ReportingApp.SqlSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SED - Database Configuration"
+        Height="460" Width="460"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#080c1a">
+            <Grid Margin="15,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Image Grid.Column="0" Source="pack://application:,,,/SEDL.png"
+                       Height="55" Width="110" VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="Database Configuration" Foreground="#e8f0ff" FontSize="18"
+                               FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="SED Plant Reporting Dashboard" Foreground="#2a4060"
+                               FontSize="11" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20,15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="SQL Server Name:" VerticalAlignment="Center"
+                       Margin="0,0,5,12" FontWeight="SemiBold" Foreground="#e8f0ff"/>
+            <Border Grid.Row="0" Grid.Column="1" BorderBrush="#162040" BorderThickness="1"
+                    CornerRadius="4" Margin="0,0,0,12">
+                <TextBox x:Name="txtServer" Height="32" BorderThickness="0" Padding="8,0"
+                         VerticalContentAlignment="Center"/>
+            </Border>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Database Name:" VerticalAlignment="Center"
+                       Margin="0,0,5,12" FontWeight="SemiBold" Foreground="#e8f0ff"/>
+            <Border Grid.Row="1" Grid.Column="1" BorderBrush="#162040" BorderThickness="1"
+                    CornerRadius="4" Margin="0,0,0,12">
+                <TextBox x:Name="txtDatabase" Height="32" BorderThickness="0" Padding="8,0"
+                         VerticalContentAlignment="Center"/>
+            </Border>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Table / View Name:" VerticalAlignment="Center"
+                       Margin="0,0,5,12" FontWeight="SemiBold" Foreground="#e8f0ff"/>
+            <Border Grid.Row="2" Grid.Column="1" BorderBrush="#162040" BorderThickness="1"
+                    CornerRadius="4" Margin="0,0,0,12">
+                <TextBox x:Name="txtTable" Height="32" BorderThickness="0" Padding="8,0"
+                         VerticalContentAlignment="Center"/>
+            </Border>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Authentication:" VerticalAlignment="Center"
+                       Margin="0,0,5,12" FontWeight="SemiBold" Foreground="#e8f0ff"/>
+            <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal"
+                        VerticalAlignment="Center" Margin="0,0,0,12">
+                <RadioButton x:Name="rbWinAuth" Content="Windows Auth" IsChecked="True"
+                             FontSize="12" Foreground="#e8f0ff" Margin="0,0,20,0"
+                             Checked="RbAuth_Checked"/>
+                <RadioButton x:Name="rbSqlAuth" Content="SQL Server Auth"
+                             FontSize="12" Foreground="#e8f0ff" Checked="RbAuth_Checked"/>
+            </StackPanel>
+
+            <TextBlock x:Name="lblUsername" Grid.Row="4" Grid.Column="0" Text="Username:"
+                       VerticalAlignment="Center" Margin="0,0,5,12" FontWeight="SemiBold"
+                       Foreground="#e8f0ff" Visibility="Collapsed"/>
+            <Border x:Name="borderUsername" Grid.Row="4" Grid.Column="1" BorderBrush="#162040"
+                    BorderThickness="1" CornerRadius="4" Margin="0,0,0,12" Visibility="Collapsed">
+                <TextBox x:Name="txtUsername" Height="32" BorderThickness="0" Padding="8,0"
+                         VerticalContentAlignment="Center"/>
+            </Border>
+
+            <TextBlock x:Name="lblSqlPassword" Grid.Row="5" Grid.Column="0" Text="Password:"
+                       VerticalAlignment="Center" Margin="0,0,5,12" FontWeight="SemiBold"
+                       Foreground="#e8f0ff" Visibility="Collapsed"/>
+            <Border x:Name="borderSqlPassword" Grid.Row="5" Grid.Column="1" BorderBrush="#162040"
+                    BorderThickness="1" CornerRadius="4" Margin="0,0,0,12" Visibility="Collapsed">
+                <PasswordBox x:Name="txtSqlPassword" Height="32" BorderThickness="0" Padding="8,0"/>
+            </Border>
+
+            <StackPanel Grid.Row="6" Grid.ColumnSpan="2" Orientation="Horizontal"
+                        HorizontalAlignment="Right" Margin="0,5,0,0">
+                <Button Content="Test Connection" Width="130" Height="34" Margin="0,0,10,0"
+                        Click="Check_Click" Background="#080c1a" Foreground="#e8f0ff"
+                        BorderThickness="0" FontSize="13"/>
+                <Button Content="Save" Width="100" Height="34" Click="Save_Click"
+                        Background="#60a5fa" Foreground="#e8f0ff" BorderThickness="0"
+                        FontSize="13" FontWeight="Bold"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

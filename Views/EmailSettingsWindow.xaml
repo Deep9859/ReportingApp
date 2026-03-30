@@ -1,0 +1,190 @@
+<Window x:Class="ReportingApp.EmailSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SED - Email Settings" Height="700" Width="620"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource WindowBg}"
+        Loaded="EmailSettingsWindow_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="55"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderBg}">
+            <Grid Margin="15,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Image Grid.Column="0" Source="pack://application:,,,/SEDL.png"
+                       Height="55" Width="110" VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="Email Configuration" Foreground="{StaticResource TextPrimary}" FontSize="18"
+                               FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="SED Plant Reporting Dashboard" Foreground="{StaticResource TextMuted}"
+                               FontSize="11" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Provider Selection -->
+        <Border Grid.Row="1" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderMain}" BorderThickness="0,0,0,1" Padding="20,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Email Provider:" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"
+                           VerticalAlignment="Center" Margin="0,0,15,0"/>
+                <RadioButton x:Name="rbGmail" Content="Gmail" FontSize="13" FontWeight="Bold"
+                             Foreground="{StaticResource TextPrimary}" Margin="0,0,20,0" IsChecked="True"
+                             Checked="Provider_Checked"/>
+                <RadioButton x:Name="rbOutlook" Content="Outlook / Office 365" FontSize="13"
+                             FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,20,0"
+                             Checked="Provider_Checked"/>
+                <RadioButton x:Name="rbCustom" Content="Custom SMTP" FontSize="13"
+                             FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Checked="Provider_Checked"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Form Content -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20,12,20,12">
+                <!-- SMTP Server -->
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="SMTP Server" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                        <TextBox x:Name="txtSmtpServer" Height="30" FontSize="13" BorderThickness="0" Padding="8,0" VerticalContentAlignment="Center"
+                                 Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Port + SSL -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Port" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                        <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                            <TextBox x:Name="txtPort" Height="30" FontSize="13" BorderThickness="0" Padding="8,0" VerticalContentAlignment="Center"
+                                     Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                        </Border>
+                    </StackPanel>
+                    <CheckBox Grid.Column="2" x:Name="chkSsl" Content="Use SSL/TLS" IsChecked="True"
+                              FontSize="13" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Height="30" VerticalAlignment="Bottom"/>
+                </Grid>
+
+                <!-- Sender Email -->
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Sender Email" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                        <TextBox x:Name="txtSenderEmail" Height="30" FontSize="13" BorderThickness="0" Padding="8,0" VerticalContentAlignment="Center"
+                                 Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Sender Name -->
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Sender Name" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                        <TextBox x:Name="txtSenderName" Height="30" FontSize="13" BorderThickness="0" Padding="8,0" VerticalContentAlignment="Center"
+                                 Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- App Password -->
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock x:Name="lblPassword" Text="App Password" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                        <PasswordBox x:Name="txtPassword" Height="30" FontSize="13" BorderThickness="0" Padding="8,0"
+                                     Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                    </Border>
+                    <TextBlock x:Name="lblPasswordHint" Foreground="{StaticResource TextMuted}" FontSize="10" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <!-- Email Signature -->
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Email Signature" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                        <TextBox x:Name="txtSignature" Height="80" FontSize="12" BorderThickness="0"
+                                 Padding="8,5" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                 Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Custom Email Message -->
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Custom Email Message (sent with auto reports)" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                        <TextBox x:Name="txtCustomMessage" Height="70" FontSize="12" BorderThickness="0"
+                                 Padding="8,5" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                 Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                    </Border>
+                    <TextBlock Text="This message will appear in the email body along with report details."
+                               Foreground="{StaticResource TextMuted}" FontSize="10" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <!-- TO Receivers -->
+                <StackPanel Margin="0,0,0,8">
+                    <TextBlock Text="Receiver Email(s) — TO" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Grid Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                            <TextBox x:Name="txtNewEmail" Height="30" FontSize="13" BorderThickness="0" Padding="8,0" VerticalContentAlignment="Center"
+                                     Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                        </Border>
+                        <Button Grid.Column="2" Content="Add" Width="70" Height="30" 
+                                Style="{StaticResource SecondaryButtonStyle}" Click="BtnAddEmail_Click"/>
+                    </Grid>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" MinHeight="60" MaxHeight="120" Background="{StaticResource CardBg}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="pnlEmails" Margin="5"/>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+
+                <!-- CC -->
+                <StackPanel Margin="0,0,0,8">
+                    <TextBlock Text="CC Emails (comma separated)" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                        <TextBox x:Name="txtCcEmails" Height="30" FontSize="12" BorderThickness="0" Padding="8,0" VerticalContentAlignment="Center"
+                                 Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- BCC -->
+                <StackPanel Margin="0,0,0,8">
+                    <TextBlock Text="BCC Emails (comma separated)" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                    <Border BorderBrush="{StaticResource BorderMain}" BorderThickness="1" CornerRadius="6" Background="{StaticResource InputBg}">
+                        <TextBox x:Name="txtBccEmails" Height="30" FontSize="12" BorderThickness="0" Padding="8,0" VerticalContentAlignment="Center"
+                                 Background="Transparent" Foreground="{StaticResource TextPrimary}" CaretBrush="{StaticResource AccentBlue}"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Loading indicator -->
+                <TextBlock x:Name="lblLoading" Text="" Foreground="{StaticResource AccentBlue}" FontSize="12"
+                           FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer Buttons -->
+        <Border Grid.Row="3" Background="{StaticResource FooterBg}" BorderBrush="{StaticResource BorderMain}" BorderThickness="0,1,0,0" Padding="15,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="btnTest" Content="Test Email" Width="110" Height="34" Margin="0,0,10,0"
+                        Style="{StaticResource TestButtonStyle}" Click="BtnTest_Click"/>
+                <Button Content="Save" Width="90" Height="34" Margin="0,0,10,0"
+                        Style="{StaticResource SuccessButtonStyle}" Click="BtnSave_Click"/>
+                <Button Content="Close" Width="80" Height="34" 
+                        Style="{StaticResource SecondaryButtonStyle}" Click="BtnClose_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,307 @@
+<UserControl x:Class="ReportingApp.Controls.UcAboutUs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1200">
+    <Grid x:Name="rootGrid" Background="#0c1224">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#080c1a" CornerRadius="8,8,0,0" Padding="20,15">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="About Us" FontSize="20" FontWeight="Bold"
+                           Foreground="#e8f0ff" VerticalAlignment="Center" FontFamily="Segoe UI"/>
+                <Border Width="1" Height="24" Background="#162040" Margin="15,0"/>
+                <TextBlock Text="Spray Engineering Devices Limited" FontSize="14"
+                           Foreground="#60a5fa" VerticalAlignment="Center" FontFamily="Segoe UI"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Scrollable Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="20">
+                
+                <!-- Company Overview -->
+                <Border Background="#0e1428" CornerRadius="8" Padding="20" Margin="0,0,0,20" BorderBrush="#162040" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Leading with Purpose" FontSize="18" FontWeight="Bold"
+                                   Foreground="#7aa2f7" Margin="0,0,0,15"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#c0caf5" LineHeight="22">
+                            <Run FontWeight="SemiBold">Spray Engineering Devices Limited (SED)</Run>
+                            <Run>, is driven by a mission to make manufacturing more sustainable. Founded in </Run>
+                            <Run FontWeight="SemiBold">1992 by Mr. Vivek Verma</Run>
+                            <Run>, Spray Engineering Devices derived its name from its first manufactured product—a spray nozzle. Since then we have grown from a small manufacturer of spray nozzles into a </Run>
+                            <Run FontWeight="SemiBold">global leader in zero-carbon emission-driven solutions</Run>
+                            <Run> for industries including sugar, water treatment, jaggery, biofuels, and product concentration.</Run>
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#c0caf5" LineHeight="22" Margin="0,15,0,0">
+                            Our expertise spans critical processes including evaporation, condensation, crystallization, vaporisation and heat exchange, enabling us to design and deliver turnkey solutions and complete processing equipment.
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#c0caf5" LineHeight="22" Margin="0,15,0,0">
+                            Looking ahead to 2030, we aim to produce biofuels at a global fossil fuel competitive cost with zero carbon footprint. We lead with groundbreaking innovations, such as our Mechanical Vapour Recompression (MVR) technology for highly efficient wastewater recycling, and our Boiler-Free Jaggery Production Unit, which turns waste into sustainable products.
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Highlights Grid -->
+                <TextBlock Text="Company Highlights" FontSize="16" FontWeight="Bold"
+                           Foreground="#7aa2f7" Margin="0,0,0,15"/>
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Highlight 1 -->
+                    <Border Grid.Column="0" Grid.Row="0" Background="#0e1428" CornerRadius="8" 
+                            Padding="15" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="✓" FontSize="24" Foreground="#9ece6a" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Registered in 2004 &amp; MSME certification in 2020" 
+                                       FontSize="11" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Highlight 2 -->
+                    <Border Grid.Column="1" Grid.Row="0" Background="#0e1428" CornerRadius="8" 
+                            Padding="15" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="🔬" FontSize="24" Foreground="#7dcfff" HorizontalAlignment="Center"/>
+                            <TextBlock Text="R&amp;D-based Hi-Tech Engineering" 
+                                       FontSize="11" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Highlight 3 -->
+                    <Border Grid.Column="2" Grid.Row="0" Background="#0e1428" CornerRadius="8" 
+                            Padding="15" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="⚙️" FontSize="24" Foreground="#e0af68" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Engineering &amp; Consultancy Services" 
+                                       FontSize="11" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Highlight 4 -->
+                    <Border Grid.Column="3" Grid.Row="0" Background="#0e1428" CornerRadius="8" 
+                            Padding="15" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="🏆" FontSize="24" Foreground="#9d7cd8" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Approved sugar boiling house project by NFCSF" 
+                                       FontSize="11" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Highlight 5 -->
+                    <Border Grid.Column="0" Grid.Row="1" Background="#0e1428" CornerRadius="8" 
+                            Padding="15" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="⚡" FontSize="24" Foreground="#f7768e" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Energy-efficient products and services" 
+                                       FontSize="11" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Highlight 6 -->
+                    <Border Grid.Column="1" Grid.Row="1" Background="#0e1428" CornerRadius="8" 
+                            Padding="15" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="💰" FontSize="24" Foreground="#ff9e64" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Integrated &amp; cost-effective solutions" 
+                                       FontSize="11" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Highlight 7 -->
+                    <Border Grid.Column="2" Grid.Row="1" Background="#0e1428" CornerRadius="8" 
+                            Padding="15" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="📊" FontSize="24" Foreground="#bb9af7" HorizontalAlignment="Center"/>
+                            <TextBlock Text="In-house R&amp;D recognition by DSIR" 
+                                       FontSize="11" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Highlight 8 -->
+                    <Border Grid.Column="3" Grid.Row="1" Background="#0e1428" CornerRadius="8" 
+                            Padding="15" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="📜" FontSize="24" Foreground="#7aa2f7" HorizontalAlignment="Center"/>
+                            <TextBlock Text="ISO 9001, 14001 &amp; 45001 certified company" 
+                                       FontSize="11" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- What We Do -->
+                <TextBlock Text="What We Do" FontSize="16" FontWeight="Bold"
+                           Foreground="#7aa2f7" Margin="0,0,0,15"/>
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Sugar Production -->
+                    <Border Grid.Column="0" Background="#0e1428" CornerRadius="8" 
+                            Padding="20" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="🍬" FontSize="32" Foreground="#f7768e" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Sugar Production" FontSize="13" FontWeight="Bold"
+                                       Foreground="#e8f0ff" TextAlignment="Center" Margin="0,10,0,0"/>
+                            <TextBlock Text="Improve the efficiency and sustainability of sugar and jaggery production processes." 
+                                       FontSize="11" Foreground="#565f89" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Water Treatment -->
+                    <Border Grid.Column="1" Background="#0e1428" CornerRadius="8" 
+                            Padding="20" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="💧" FontSize="32" Foreground="#7dcfff" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Water Treatment" FontSize="13" FontWeight="Bold"
+                                       Foreground="#e8f0ff" TextAlignment="Center" Margin="0,10,0,0"/>
+                            <TextBlock Text="Develop advanced water treatment technologies to minimize environmental impact." 
+                                       FontSize="11" Foreground="#565f89" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Biofuel -->
+                    <Border Grid.Column="2" Background="#0e1428" CornerRadius="8" 
+                            Padding="20" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="🌱" FontSize="32" Foreground="#9ece6a" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Biofuel" FontSize="13" FontWeight="Bold"
+                                       Foreground="#e8f0ff" TextAlignment="Center" Margin="0,10,0,0"/>
+                            <TextBlock Text="Create biofuels that provide renewable energy. Alternative to traditional fossil fuels." 
+                                       FontSize="11" Foreground="#565f89" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Industries -->
+                    <Border Grid.Column="3" Background="#0e1428" CornerRadius="8" 
+                            Padding="20" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="🏭" FontSize="32" Foreground="#ff9e64" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Industries" FontSize="13" FontWeight="Bold"
+                                       Foreground="#e8f0ff" TextAlignment="Center" Margin="0,10,0,0"/>
+                            <TextBlock Text="Customized solutions for textiles, paper, distilleries, leather, and more." 
+                                       FontSize="11" Foreground="#565f89" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Philosophy -->
+                <TextBlock Text="Our Philosophy" FontSize="16" FontWeight="Bold"
+                           Foreground="#7aa2f7" Margin="0,0,0,15"/>
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Mission -->
+                    <Border Grid.Column="0" Background="#0e1428" CornerRadius="8" 
+                            Padding="20" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="🎯" FontSize="28" Foreground="#9ece6a" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Mission" FontSize="14" FontWeight="Bold"
+                                       Foreground="#9ece6a" TextAlignment="Center" Margin="0,10,0,0"/>
+                            <TextBlock Text="Dedicated for Sustainable Environment Development to unlock perpetual food and energy resources." 
+                                       FontSize="12" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="20"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Vision -->
+                    <Border Grid.Column="1" Background="#0e1428" CornerRadius="8" 
+                            Padding="20" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="👁️" FontSize="28" Foreground="#7dcfff" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Vision" FontSize="14" FontWeight="Bold"
+                                       Foreground="#7dcfff" TextAlignment="Center" Margin="0,10,0,0"/>
+                            <TextBlock Text="To become a global integrated player in energy and engineering industries through innovative technologies and energy efficient solutions." 
+                                       FontSize="12" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="20"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Values -->
+                    <Border Grid.Column="2" Background="#0e1428" CornerRadius="8" 
+                            Padding="20" Margin="5" BorderBrush="#162040" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="💎" FontSize="28" Foreground="#e0af68" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Values" FontSize="14" FontWeight="Bold"
+                                       Foreground="#e0af68" TextAlignment="Center" Margin="0,10,0,0"/>
+                            <TextBlock Text="Respect, Integrity, Innovation, Ownership." 
+                                       FontSize="12" Foreground="#c0caf5" TextAlignment="Center" 
+                                       TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="20"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Contact Info -->
+                <Border Background="#0e1428" CornerRadius="8" Padding="20" Margin="0,0,0,20" BorderBrush="#162040" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Contact Information" FontSize="16" FontWeight="Bold"
+                                   Foreground="#7aa2f7" Margin="0,0,0,15"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="📍 Corporate Office" FontSize="13" FontWeight="Bold" Foreground="#e8f0ff"/>
+                                <TextBlock Text="Spray House, Plot No C-82," FontSize="12" Foreground="#565f89" Margin="0,5,0,0"/>
+                                <TextBlock Text="Industrial Area Phase-7, SAS Nagar," FontSize="12" Foreground="#565f89"/>
+                                <TextBlock Text="Mohali-160055, Punjab, India" FontSize="12" Foreground="#565f89"/>
+                                <TextBlock Text="📞 +91-172-3508200, 1800-889-1082" FontSize="12" Foreground="#60a5fa" Margin="0,8,0,0"/>
+                                <TextBlock Text="✉️ info@sprayengineering.com" FontSize="12" Foreground="#60a5fa"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="🌍 Dubai Office" FontSize="13" FontWeight="Bold" Foreground="#e8f0ff"/>
+                                <TextBlock Text="Spray International Water Recovery Devices LLC" FontSize="12" Foreground="#565f89" Margin="0,5,0,0"/>
+                                <TextBlock Text="P.O. Box 391706, Dubai, U.A.E" FontSize="12" Foreground="#565f89"/>
+                                <TextBlock Text="📞 +971 504594932, +971 4 5299688" FontSize="12" Foreground="#60a5fa" Margin="0,8,0,0"/>
+                                <TextBlock Text="✉️ internationalsales@sprayengineering.com" FontSize="12" Foreground="#60a5fa"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Footer -->
+                <TextBlock Text="© Spray Engineering Devices (SED) Limited. All Rights Reserved."
+                           FontSize="11" Foreground="#565f89" HorizontalAlignment="Center"
+                           Margin="0,10,0,20"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

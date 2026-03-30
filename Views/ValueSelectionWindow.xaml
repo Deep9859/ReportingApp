@@ -1,0 +1,77 @@
+<Window x:Class="ReportingApp.ValueSelectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SED - Value Selection Mode" Height="600" Width="520"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="55"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#080c1a">
+            <Grid Margin="15,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Image Grid.Column="0" Source="pack://application:,,,/SEDL.png"
+                       Height="55" Width="110" VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                            HorizontalAlignment="Center">
+                    <TextBlock Text="Value Selection Mode" Foreground="#e8f0ff" FontSize="18"
+                               FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Select AVG or LAST value for each column" Foreground="#2a4060"
+                               FontSize="11" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Info Bar -->
+        <Border Grid.Row="1" Background="#0c1224" Padding="12,8" Margin="15,10,15,0"
+                CornerRadius="6" BorderBrush="#162040" BorderThickness="1">
+            <StackPanel>
+                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="#e8f0ff">
+                    <Run FontWeight="Bold">AVG Value:</Run>
+                    <Run> Hourly average of all samples (recommended for Flow, Temperature, Pressure)</Run>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="#e8f0ff" Margin="0,4,0,0">
+                    <Run FontWeight="Bold">LAST Value:</Run>
+                    <Run> Last sample of each hour (recommended for Totalizer tags such as Pre 1 Hr)</Run>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- Column List -->
+        <Border Grid.Row="2" Margin="15,10,15,0" CornerRadius="6"
+                BorderBrush="#162040" BorderThickness="1" Background="#0A0E1A">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="pnlColumns" Margin="10,8,10,8"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer Buttons -->
+        <Border Grid.Row="3" Background="#0a1020" BorderBrush="#162040"
+                BorderThickness="0,1,0,0" Padding="15,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                <Button Content="Set All AVG" Width="100" Height="34" Margin="0,0,8,0"
+                        Background="#080c1a" Foreground="#2a4060" BorderThickness="0"
+                        FontSize="12" FontWeight="Bold" Click="BtnSetAllAvg_Click"/>
+                <Button Content="Set All LAST" Width="100" Height="34" Margin="0,0,8,0"
+                        Background="#080c1a" Foreground="#2a4060" BorderThickness="0"
+                        FontSize="12" FontWeight="Bold" Click="BtnSetAllLast_Click"/>
+                <Button Content="Save" Width="90" Height="34" Margin="0,0,8,0"
+                        Background="#60a5fa" Foreground="#E0E8F0" BorderThickness="0"
+                        FontSize="13" FontWeight="Bold" Click="BtnSave_Click"/>
+                <Button Content="Cancel" Width="80" Height="34" Background="#0c1224" Foreground="#e8f0ff" BorderThickness="0" FontSize="13"
+                        Click="BtnCancel_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

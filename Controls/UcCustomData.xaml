@@ -1,0 +1,166 @@
+<UserControl x:Class="ReportingApp.Controls.UcCustomData"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="UserControl_Loaded">
+
+    <Grid x:Name="rootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="35"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Bar -->
+        <Border Grid.Row="0" Background="#080c1a" CornerRadius="8,8,0,0">
+            <Grid Margin="15,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Custom Data" FontSize="18" FontWeight="Bold"
+                               Foreground="#e8f0ff" VerticalAlignment="Center"
+                               FontFamily="Segoe UI"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button x:Name="btnExportExcel" Content="Export Excel" Height="30"
+                            Width="120" Background="#60a5fa" Foreground="#e8f0ff"
+                            BorderThickness="0" FontSize="12" FontWeight="Bold"
+                            Click="BtnExportExcel_Click" Margin="0,0,8,0" Cursor="Hand"/>
+                    <Button x:Name="btnExportPdf" Content="Export PDF" Height="30"
+                            Width="110" Background="#D49A20" Foreground="#e8f0ff"
+                            BorderThickness="0" FontSize="12" FontWeight="Bold"
+                            Click="BtnExportPdf_Click" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Filters with 12-hour Time Picker -->
+        <Border Grid.Row="1" x:Name="filterBar" Background="#0c1224"
+                BorderBrush="#162040" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                <TextBlock Text="From:" FontWeight="Bold" Foreground="#e8f0ff"
+                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <DatePicker x:Name="dpFrom" Width="120" Height="32" Margin="0,0,8,0"
+                            Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                            FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040"/>
+
+                <!-- 12-hour Time Picker FROM -->
+                <ComboBox x:Name="cmbFromHour" Width="55" Height="32" Margin="0,0,3,0"
+                          Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                          FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040"/>
+                <TextBlock Text=":" FontWeight="Bold" Foreground="#e8f0ff"
+                           VerticalAlignment="Center" Margin="0,0,3,0"/>
+                <ComboBox x:Name="cmbFromMinute" Width="55" Height="32" Margin="0,0,3,0"
+                          Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                          FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040"/>
+                <ComboBox x:Name="cmbFromAmPm" Width="55" Height="32" Margin="0,0,15,0"
+                          Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                          FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040">
+                    <ComboBoxItem Content="AM" IsSelected="True"/>
+                    <ComboBoxItem Content="PM"/>
+                </ComboBox>
+
+                <TextBlock Text="To:" FontWeight="Bold" Foreground="#e8f0ff"
+                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <DatePicker x:Name="dpTo" Width="120" Height="32" Margin="0,0,8,0"
+                            Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                            FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040"/>
+
+                <!-- 12-hour Time Picker TO -->
+                <ComboBox x:Name="cmbToHour" Width="55" Height="32" Margin="0,0,3,0"
+                          Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                          FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040"/>
+                <TextBlock Text=":" FontWeight="Bold" Foreground="#e8f0ff"
+                           VerticalAlignment="Center" Margin="0,0,3,0"/>
+                <ComboBox x:Name="cmbToMinute" Width="55" Height="32" Margin="0,0,3,0"
+                          Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                          FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040"/>
+                <ComboBox x:Name="cmbToAmPm" Width="55" Height="32" Margin="0,0,15,0"
+                          Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                          FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040">
+                    <ComboBoxItem Content="AM"/>
+                    <ComboBoxItem Content="PM" IsSelected="True"/>
+                </ComboBox>
+
+                <Button Content="Load Data" Height="32" Width="100"
+                        Background="#080c1a" Foreground="#e8f0ff" BorderThickness="0"
+                        FontSize="12" FontWeight="Bold" Click="BtnLoad_Click" Cursor="Hand"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Data Grid -->
+        <Border Grid.Row="2" x:Name="gridBorder" BorderBrush="#162040"
+                BorderThickness="1" CornerRadius="6" Margin="5,5,5,5">
+            <Grid>
+                <DataGrid x:Name="dgData" AutoGenerateColumns="True"
+                          AutoGeneratingColumn="DgData_AutoGeneratingColumn"
+                          LoadingRow="DgData_LoadingRow"
+                          IsReadOnly="True" GridLinesVisibility="All"
+                          HeadersVisibility="Column" FontSize="12"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          ColumnHeaderHeight="36" RowHeight="30"
+                          BorderThickness="0" CanUserSortColumns="True"
+                          CanUserResizeColumns="True" AlternationCount="2"
+                          Background="#0c1224" Foreground="#e8f0ff"
+                          RowBackground="#0e1428"
+                          AlternatingRowBackground="#0a1020"
+                          HorizontalGridLinesBrush="#162040"
+                          VerticalGridLinesBrush="#162040">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#2C5282"/>
+                            <Setter Property="Foreground" Value="#60a5fa"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="Padding" Value="10,0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            <Setter Property="BorderBrush" Value="#162040"/>
+                            <Setter Property="BorderThickness" Value="0.5"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            <Setter Property="BorderBrush" Value="#162040"/>
+                            <Setter Property="BorderThickness" Value="0.5"/>
+                        <Setter Property="Foreground" Value="#e8f0ff"/>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="#0e1428"/>
+                            <Style.Triggers>
+                                <Trigger Property="AlternationIndex" Value="1">
+                                    <Setter Property="Background" Value="#0a1020"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#0c1830"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+                <TextBlock x:Name="lblNoData"
+                           Text="Select date range and click Load Data"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="16" Foreground="#2a4060"
+                           FontFamily="Segoe UI"/>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="3" x:Name="footerBar" Background="#0c1224"
+                BorderBrush="#162040" BorderThickness="0,1,0,0">
+            <Grid Margin="10,0">
+                <TextBlock x:Name="lblStatus" Foreground="#2a4060" FontSize="11"
+                           VerticalAlignment="Center"/>
+                <TextBlock x:Name="lblTime" HorizontalAlignment="Right"
+                           Foreground="#2a4060" FontSize="11" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,156 @@
+<UserControl x:Class="ReportingApp.Controls.UcShiftReport"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
+
+    <Grid x:Name="rootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="35"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Bar -->
+        <Border Grid.Row="0" Background="#080c1a" CornerRadius="8,8,0,0">
+            <Grid Margin="15,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Shift Report" FontSize="18" FontWeight="Bold"
+                               Foreground="#e8f0ff" VerticalAlignment="Center"
+                               FontFamily="Segoe UI"/>
+                    <Border x:Name="badgeShift" Background="#60a5fa" CornerRadius="4"
+                            Padding="8,2" Margin="15,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="lblCurrentShiftBadge" Text="Shift A"
+                                   FontSize="10" FontWeight="Bold" Foreground="#e8f0ff"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button x:Name="btnExportExcel" Content="Export Excel" Height="30"
+                            Width="120" Background="#60a5fa" Foreground="#e8f0ff"
+                            BorderThickness="0" FontSize="12" FontWeight="Bold"
+                            Click="BtnExportExcel_Click" Margin="0,0,8,0" Cursor="Hand"/>
+                    <Button x:Name="btnExportPdf" Content="Export PDF" Height="30"
+                            Width="110" Background="#D49A20" Foreground="#e8f0ff"
+                            BorderThickness="0" FontSize="12" FontWeight="Bold"
+                            Click="BtnExportPdf_Click" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Shift Selector -->
+        <Border Grid.Row="1" x:Name="filterBar" Background="#0c1224"
+                BorderBrush="#162040" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                <TextBlock Text="Select Shift:" FontWeight="Bold" Foreground="#e8f0ff"
+                           VerticalAlignment="Center" Margin="0,0,10,0"/>
+
+                <RadioButton x:Name="rbCurrent" Content="Current Shift" IsChecked="True"
+                             FontSize="13" FontWeight="Bold" Foreground="#e8f0ff"
+                             VerticalAlignment="Center" Margin="0,0,20,0"
+                             Checked="ShiftSelection_Changed"/>
+                <RadioButton x:Name="rbPrevious" Content="Previous Shift" FontSize="13"
+                             FontWeight="Bold" Foreground="#e8f0ff"
+                             VerticalAlignment="Center" Margin="0,0,20,0"
+                             Checked="ShiftSelection_Changed"/>
+                <RadioButton x:Name="rbCustom" Content="Custom" FontSize="13"
+                             FontWeight="Bold" Foreground="#e8f0ff"
+                             VerticalAlignment="Center" Margin="0,0,10,0"
+                             Checked="ShiftSelection_Changed"/>
+
+                <StackPanel x:Name="pnlCustomDate" Orientation="Horizontal"
+                            Visibility="Collapsed">
+                    <DatePicker x:Name="dpCustomDate" Width="130" Height="32" Margin="0,0,8,0"
+                                Background="#0e1428" Foreground="#e8f0ff" FontWeight="Bold"
+                                FontSize="12" FontFamily="Segoe UI" BorderBrush="#162040"/>
+                    <ComboBox x:Name="cmbCustomShift" Width="100" Height="32" Margin="0,0,8,0">
+                        <ComboBoxItem Content="Shift A" IsSelected="True"/>
+                        <ComboBoxItem Content="Shift B"/>
+                        <ComboBoxItem Content="Shift C"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <Button Content="Load" Height="32" Width="80"
+                        Background="#080c1a" Foreground="#e8f0ff" BorderThickness="0"
+                        FontSize="12" FontWeight="Bold" Click="BtnLoad_Click" Cursor="Hand"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Grid -->
+        <Border Grid.Row="2" x:Name="gridBorder" BorderBrush="#162040"
+                BorderThickness="1" CornerRadius="6" Margin="5,5,5,5">
+            <Grid>
+                <DataGrid x:Name="dgShift" AutoGenerateColumns="True"
+                          AutoGeneratingColumn="DgShift_AutoGeneratingColumn"
+                          LoadingRow="DgShift_LoadingRow"
+                          IsReadOnly="True" GridLinesVisibility="All"
+                          HeadersVisibility="Column" FontSize="12"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          ColumnHeaderHeight="36" RowHeight="30"
+                          BorderThickness="0" CanUserSortColumns="True"
+                          CanUserResizeColumns="True" AlternationCount="2"
+                          Background="#0c1224"
+                          Foreground="#e8f0ff"
+                          RowBackground="#0e1428"
+                          AlternatingRowBackground="#0a1020"
+                          HorizontalGridLinesBrush="#162040"
+                          VerticalGridLinesBrush="#162040">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#2C5282"/>
+                            <Setter Property="Foreground" Value="#60a5fa"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="Padding" Value="10,0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            <Setter Property="BorderBrush" Value="#162040"/>
+                            <Setter Property="BorderThickness" Value="0.5"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            <Setter Property="BorderBrush" Value="#162040"/>
+                            <Setter Property="BorderThickness" Value="0.5"/>
+                        <Setter Property="Foreground" Value="#e8f0ff"/>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="#0e1428"/>
+                            <Style.Triggers>
+                                <Trigger Property="AlternationIndex" Value="1">
+                                    <Setter Property="Background" Value="#0a1020"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#0c1830"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+                <TextBlock x:Name="lblNoData"
+                           Text="Select a shift and click Load"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="16" Foreground="#2a4060"
+                           FontFamily="Segoe UI"/>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="3" x:Name="footerBar" Background="#0c1224"
+                BorderBrush="#162040" BorderThickness="0,1,0,0">
+            <Grid Margin="10,0">
+                <TextBlock x:Name="lblStatus" Foreground="#2a4060" FontSize="11"
+                           VerticalAlignment="Center"/>
+                <TextBlock x:Name="lblTime" HorizontalAlignment="Right"
+                           Foreground="#2a4060" FontSize="11" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
