@@ -45,7 +45,7 @@ namespace ReportingApp.Controls
         {
             ApplyTheme();
             SubscribeTheme();
-            lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
+            lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
             
             cmbRefreshInterval.SelectionChanged += CmbRefreshInterval_SelectionChanged;
             SetRefreshInterval();
@@ -155,8 +155,8 @@ namespace ReportingApp.Controls
                 lblStatus.Foreground = new SolidColorBrush(Color.FromRgb(158, 206, 106));
                 lblConnectionStatus.Text = "Connected";
                 lblConnectionStatus.Foreground = new SolidColorBrush(Color.FromRgb(158, 206, 106));
-                lblLastUpdate.Text = $"Last Update: {DateTime.Now:hh:mm:ss tt}";
-                lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
+                lblLastUpdate.Text = $"Last Update: {DateTime.Now:HH:mm:ss}";
+                lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
 
                 AppLogger.Info("LiveData", $"{_liveData.Rows.Count} records loaded");
             }

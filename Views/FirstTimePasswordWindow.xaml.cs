@@ -20,7 +20,7 @@ namespace ReportingApp
             try
             {
                 string iconPath = System.IO.Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory, "SEDL.ico");
+                    AppDomain.CurrentDomain.BaseDirectory, "SEDL.png");
                 if (System.IO.File.Exists(iconPath))
                     Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(iconPath));
             }

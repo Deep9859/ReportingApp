@@ -27,7 +27,7 @@ namespace ReportingApp
             InitializeComponent();
             try
             {
-                string p = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.ico");
+                string p = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.png");
                 if (System.IO.File.Exists(p)) Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(p));
             }
             catch { }
@@ -210,8 +210,19 @@ namespace ReportingApp
 
         private void SendEmailInternal(string subject, string htmlBody, string? attachExcel, string? attachPdf)
         {
+            string senderName = "", senderEmail = "", smtp = "", port = "", pwd = "";
+            bool ssl = true;
+            Dispatcher.Invoke(() => {
+                senderName = txtSenderName.Text.Trim();
+                senderEmail = txtSenderEmail.Text.Trim();
+                smtp = txtSmtpServer.Text.Trim();
+                port = txtPort.Text.Trim();
+                pwd = txtPassword.Password;
+                ssl = chkSsl.IsChecked ?? true;
+            });
+
             var message = new MimeMessage();
-            message.From.Add(new MailboxAddress(txtSenderName.Text.Trim(), txtSenderEmail.Text.Trim()));
+            message.From.Add(new MailboxAddress(senderName, senderEmail));
 
             foreach (var email in _emails)
                 message.To.Add(MailboxAddress.Parse(email));
@@ -238,17 +249,8 @@ namespace ReportingApp
 
             message.Body = bodyBuilder.ToMessageBody();
 
-            string smtp = "", port = "", pwd = "";
-            bool ssl = true;
-            Dispatcher.Invoke(() => {
-                smtp = txtSmtpServer.Text.Trim(); port = txtPort.Text.Trim();
-                pwd = txtPassword.Password; ssl = chkSsl.IsChecked == true;
-            });
-
             using var client = new SmtpClient();
             client.Connect(smtp, int.Parse(port), ssl ? SecureSocketOptions.StartTls : SecureSocketOptions.None);
-            string senderEmail = "";
-            Dispatcher.Invoke(() => senderEmail = txtSenderEmail.Text.Trim());
             client.Authenticate(senderEmail, pwd);
             client.Send(message);
             client.Disconnect(true);
@@ -276,7 +278,7 @@ namespace ReportingApp
 <div style='color:#B0C4DE;font-size:12px;'>Plant Reporting Dashboard</div></td></tr></table>
 <table width='100%'><tr><td style='background:#2C5282;padding:10px 25px;'>
 <div style='color:white;font-size:15px;font-weight:bold;'>{title}</div>
-<div style='color:#B0C4DE;font-size:11px;'>Generated: {DateTime.Now:dd-MM-yyyy hh:mm:ss tt}</div></td></tr></table>
+<div style='color:#B0C4DE;font-size:11px;'>Generated: {DateTime.Now:dd-MM-yyyy HH:mm:ss}</div></td></tr></table>
 <table width='100%'><tr><td style='background:#F0F8FF;padding:20px 25px;border:1px solid #B0C4DE;border-top:none;'>
 {bodyContent}</td></tr></table>
 <table width='100%' style='margin-top:20px;'><tr><td style='background:#1A3A5C;padding:15px 25px;border-radius:0 0 8px 8px;'>

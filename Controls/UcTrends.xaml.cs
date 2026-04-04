@@ -95,7 +95,11 @@ namespace ReportingApp.Controls
             LoadAndDraw();
         }
 
-        private void UserControl_Unloaded(object sender, RoutedEventArgs e) => _timer.Stop();
+        private void UserControl_Unloaded(object sender, RoutedEventArgs e)
+        {
+            _timer.Stop();
+            if (_timerTickHandler != null) { _timer.Tick -= _timerTickHandler; _timerTickHandler = null; }
+        }
 
         // ═══ CONFIGURE ═══
         private void BtnConfigure_Click(object sender, RoutedEventArgs e) => OpenConfigWindow();
@@ -381,7 +385,7 @@ namespace ReportingApp.Controls
                 lblNoData.Visibility = Visibility.Collapsed; chartCanvas.Visibility = Visibility.Visible; chartOverlay.Visibility = Visibility.Visible;
                 int ec = _settings.Sensors.Count(s => s.IsEnabled);
                 lblStatus.Text = $"{_data.Rows.Count} pts | {ec} sensors";
-                lblRefresh.Text = DateTime.Now.ToString("hh:mm:ss tt");
+                lblRefresh.Text = DateTime.Now.ToString("HH:mm:ss");
                 PopulateUnitFilter();
                 DrawChart(); BuildStats();
             }
@@ -398,11 +402,11 @@ namespace ReportingApp.Controls
                 LoadDataFromDb(cs, from, to);
 
                 if (_data == null || _data.Rows.Count == 0)
-                { lblNoData.Text = $"No data for {from:dd-MM hh:mm tt} to {to:dd-MM hh:mm tt}"; lblNoData.Visibility = Visibility.Visible; chartCanvas.Visibility = Visibility.Collapsed; chartOverlay.Visibility = Visibility.Collapsed; return; }
+                { lblNoData.Text = $"No data for {from:dd-MM HH:mm} to {to:dd-MM HH:mm}"; lblNoData.Visibility = Visibility.Visible; chartCanvas.Visibility = Visibility.Collapsed; chartOverlay.Visibility = Visibility.Collapsed; return; }
 
                 lblNoData.Visibility = Visibility.Collapsed; chartCanvas.Visibility = Visibility.Visible; chartOverlay.Visibility = Visibility.Visible;
                 lblStatus.Text = $"[Historical] {_data.Rows.Count} pts";
-                lblRefresh.Text = $"{from:dd-MM hh:mm tt} — {to:dd-MM hh:mm tt}";
+                lblRefresh.Text = $"{from:dd-MM HH:mm} — {to:dd-MM HH:mm}";
                 PopulateUnitFilter();
                 DrawChart(); BuildStats();
             }
@@ -825,7 +829,7 @@ namespace ReportingApp.Controls
                     StrokeThickness = 0.3, StrokeDashArray = new DoubleCollection { 2, 4 }
                 });
 
-                var timeLbl = new TextBlock { Text = dt.ToString("hh:mm tt"), FontSize = 9, FontWeight = FontWeights.Bold, Foreground = new SolidColorBrush(Color.FromArgb(200, 128, 160, 200)) };
+                var timeLbl = new TextBlock { Text = dt.ToString("HH:mm"), FontSize = 9, FontWeight = FontWeights.Bold, Foreground = new SolidColorBrush(Color.FromArgb(200, 128, 160, 200)) };
                 Canvas.SetLeft(timeLbl, x - 14); Canvas.SetTop(timeLbl, offY + padT + plotH + 5);
                 chartCanvas.Children.Add(timeLbl);
             }
@@ -854,7 +858,7 @@ namespace ReportingApp.Controls
 
                     string timeStr = "";
                     if (_data.Columns.Contains(dtCol) && _data.Rows[idx][dtCol] != DBNull.Value)
-                        timeStr = Convert.ToDateTime(_data.Rows[idx][dtCol]).ToString("hh:mm:ss tt");
+                        timeStr = Convert.ToDateTime(_data.Rows[idx][dtCol]).ToString("HH:mm:ss");
 
                     var timeBg = new Border
                     {
@@ -1120,7 +1124,7 @@ namespace ReportingApp.Controls
             string timeStr = "";
             string dtCol = _settings.DateTimeColumn ?? "";
             if (_data.Columns.Contains(dtCol) && row[dtCol] != DBNull.Value)
-                timeStr = Convert.ToDateTime(row[dtCol]).ToString("hh:mm:ss tt");
+                timeStr = Convert.ToDateTime(row[dtCol]).ToString("HH:mm:ss");
 
             int col = 0, maxCols = 4, gridRow = 0;
             foreach (var sensor in enabledSensors)

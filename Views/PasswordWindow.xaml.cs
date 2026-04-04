@@ -24,7 +24,7 @@ namespace ReportingApp
             try
             {
                 string iconPath = System.IO.Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory, "SEDL.ico");
+                    AppDomain.CurrentDomain.BaseDirectory, "SEDL.png");
                 if (System.IO.File.Exists(iconPath))
                     Icon = new System.Windows.Media.Imaging
                         .BitmapImage(new Uri(iconPath));
@@ -90,15 +90,9 @@ namespace ReportingApp
             bool isValid;
             if (string.IsNullOrWhiteSpace(storedHash))
             {
-                // Legacy: no hash stored, use default
-                isValid = entered == "admin123";
-                if (isValid)
-                {
-                    // Migrate to hashed password
-                    Settings.Default.AppPasswordHash =
-                        SecurityHelper.HashPassword("admin123");
-                    Settings.Default.Save();
-                }
+                // No hash stored - first time setup, prompt user to set password via ChangePassword
+                isValid = false;
+                lblError.Text = "No password set. Use Change Password to create one.";
             }
             else
             {

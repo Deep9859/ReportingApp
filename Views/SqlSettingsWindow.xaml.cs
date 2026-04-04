@@ -22,7 +22,7 @@ namespace ReportingApp
             try
             {
                 string iconPath = System.IO.Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory, "SEDL.ico");
+                    AppDomain.CurrentDomain.BaseDirectory, "SEDL.png");
                 if (System.IO.File.Exists(iconPath))
                     Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(iconPath));
             }
@@ -104,7 +104,7 @@ namespace ReportingApp
             {
                 MessageBox.Show("Connection failed!\n\n" + ex.Message, "Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
-                AppLogger.Error("SQL", "Test connection failed: " + ex.Message);
+                AppLogger.Error("SQL", "Test connection failed: " + SanitizeLogMessage(ex.Message));
             }
         }
 
@@ -145,6 +145,13 @@ namespace ReportingApp
             MessageBox.Show("Database settings saved!", "Success",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             Close();
+        }
+
+        private static string SanitizeLogMessage(string msg)
+        {
+            return System.Text.RegularExpressions.Regex.Replace(msg,
+                @"(Password|pwd|User Id|uid)\s*=\s*[^;]+",
+                "$1=***", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         }
     }
 }

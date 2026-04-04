@@ -3,9 +3,9 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
+    <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
-    <ApplicationIcon>SEDL.ico</ApplicationIcon>
     <AssemblyName>ReportingApp</AssemblyName>
     <RootNamespace>ReportingApp</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -36,9 +36,6 @@
     <None Update="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <None Update="SEDL.ico">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="SEDL.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

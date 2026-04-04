@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using Microsoft.Data.SqlClient;
-using ReportingApp.Properties;
 using ReportingApp.Services;
 
 namespace ReportingApp
@@ -9,13 +11,14 @@ namespace ReportingApp
     public partial class TableSelectWindow : Window
     {
         public string SelectedTable { get; private set; } = "";
+        public List<string> SelectedTables { get; private set; } = new();
 
         public TableSelectWindow()
         {
             InitializeComponent();
             try
             {
-                string p = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.ico");
+                string p = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.png");
                 if (System.IO.File.Exists(p)) Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(p));
             }
             catch { }
@@ -31,7 +34,6 @@ namespace ReportingApp
         {
             try
             {
-                // Try trending DB first, then reporting DB
                 string cs = TrendSettingsManager.BuildTrendConnectionString();
                 if (string.IsNullOrWhiteSpace(cs))
                     cs = MainWindow.BuildConnectionString();
@@ -44,7 +46,6 @@ namespace ReportingApp
                 using SqlConnection conn = new(cs);
                 conn.Open();
 
-                // Load tables and views
                 string query = @"
                     SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES
                     WHERE TABLE_TYPE = 'BASE TABLE'
@@ -56,24 +57,14 @@ namespace ReportingApp
                 using SqlDataReader reader = cmd.ExecuteReader();
 
                 int count = 0;
-                string savedTable = Settings.Default.TrendTableName ?? "";
-                int selectedIdx = -1;
-
                 while (reader.Read())
                 {
-                    string tableName = reader.GetString(0);
-                    cmbTables.Items.Add(tableName);
-
-                    if (tableName.Equals(savedTable, StringComparison.OrdinalIgnoreCase))
-                        selectedIdx = count;
-
+                    lstTables.Items.Add(reader.GetString(0));
                     count++;
                 }
 
-                if (selectedIdx >= 0)
-                    cmbTables.SelectedIndex = selectedIdx;
-                else if (cmbTables.Items.Count > 0)
-                    cmbTables.SelectedIndex = 0;
+                if (lstTables.Items.Count > 0)
+                    lstTables.SelectedIndex = 0;
 
                 lblStatus.Text = $"{count} tables/views found";
             }
@@ -85,36 +76,32 @@ namespace ReportingApp
             }
         }
 
+        private void BtnSelectAll_Click(object sender, RoutedEventArgs e)
+        {
+            bool allSelected = lstTables.SelectedItems.Count == lstTables.Items.Count;
+            if (allSelected)
+                lstTables.UnselectAll();
+            else
+                lstTables.SelectAll();
+        }
+
         private void BtnSelect_Click(object sender, RoutedEventArgs e)
         {
             lblError.Text = "";
 
-            string table = cmbTables.Text?.Trim() ?? "";
+            SelectedTables = lstTables.SelectedItems
+                .Cast<string>()
+                .Where(t => SecurityHelper.IsValidSqlIdentifier(t))
+                .ToList();
 
-            if (string.IsNullOrWhiteSpace(table))
-            { lblError.Text = "Please select a table!"; return; }
-
-            if (!MainWindow.IsSafeSqlIdentifier(table))
-            { lblError.Text = "Invalid table name!"; return; }
-
-            // Verify table exists
-            try
+            if (SelectedTables.Count == 0)
             {
-                string cs = TrendSettingsManager.BuildTrendConnectionString();
-                if (string.IsNullOrWhiteSpace(cs))
-                    cs = MainWindow.BuildConnectionString();
-                using SqlConnection conn = new(cs);
-                conn.Open();
-                using SqlCommand cmd = new($"SELECT TOP 1 * FROM {table}", conn);
-                cmd.ExecuteNonQuery();
+                lblError.Text = "Please select at least one table!";
+                return;
+            }
 
-                SelectedTable = table;
-                Close();
-            }
-            catch (Exception ex)
-            {
-                lblError.Text = "Table not found: " + ex.Message;
-            }
+            SelectedTable = SelectedTables.FirstOrDefault() ?? "";
+            Close();
         }
 
         private void BtnCancel_Click(object sender, RoutedEventArgs e) => Close();

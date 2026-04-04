@@ -40,7 +40,7 @@ namespace ReportingApp.Controls
             if (dpFrom.SelectedDate == null) dpFrom.SelectedDate = DateTime.Today;
             if (dpTo.SelectedDate == null) dpTo.SelectedDate = DateTime.Today;
 
-            lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
+            lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
         }
 
         private void UserControl_Unloaded(object? sender, RoutedEventArgs e)
@@ -335,7 +335,7 @@ namespace ReportingApp.Controls
                 lblNoData.Visibility = _customData.Rows.Count == 0
                     ? Visibility.Visible : Visibility.Collapsed;
                 lblStatus.Text = $"[OK] {_customData.Rows.Count} records loaded";
-                lblTime.Text = $"Range: {from:dd-MM-yyyy hh:mm tt} to {toDt.Value:dd-MM-yyyy hh:mm tt}";
+                lblTime.Text = $"Range: {from:dd-MM-yyyy HH:mm} to {toDt.Value:dd-MM-yyyy HH:mm}";
 
                 AppLogger.Info("CustomData", $"{_customData.Rows.Count} records loaded");
             }
@@ -420,7 +420,7 @@ namespace ReportingApp.Controls
         {
             if (val == null || val == DBNull.Value) return "";
             if (colType == typeof(DateTime))
-                return Convert.ToDateTime(val).ToString("dd-MM-yyyy hh:mm:ss tt");
+                return Convert.ToDateTime(val).ToString("dd-MM-yyyy HH:mm:ss");
             if (colType == typeof(decimal) || colType == typeof(double) ||
                 colType == typeof(float))
                 return Convert.ToDouble(val).ToString("F2");
@@ -447,7 +447,7 @@ namespace ReportingApp.Controls
             {
                 var dlg = new Microsoft.Win32.SaveFileDialog
                 {
-                    FileName = $"SED_CustomData_{DateTime.Now:yyyyMMdd_hhmm}",
+                    FileName = $"SED_CustomData_{DateTime.Now:yyyyMMdd_HHmm}",
                     DefaultExt = ".xlsx",
                     Filter = "Excel Files (*.xlsx)|*.xlsx",
                     InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
@@ -559,7 +559,7 @@ namespace ReportingApp.Controls
                 // Footer
                 int footerRow = sumRowIndex + 2;
                 ws.Cell(footerRow, 1).Value =
-                    $"Generated: {DateTime.Now:dd-MM-yyyy hh:mm:ss tt}   |   Spray Engineering Devices Limited   |   www.sprayengineering.com   |   ISO 9001, 14001 & 45001 Certified";
+                    $"Generated: {DateTime.Now:dd-MM-yyyy HH:mm:ss}   |   Spray Engineering Devices Limited   |   www.sprayengineering.com   |   ISO 9001, 14001 & 45001 Certified";
                 ws.Range(footerRow, 1, footerRow, totalCols).Merge();
                 ws.Cell(footerRow, 1).Style
                     .Font.SetFontSize(9).Font.SetFontColor(XLColor.FromHtml("#666666"))
@@ -608,7 +608,7 @@ namespace ReportingApp.Controls
 
                 var dlg = new Microsoft.Win32.SaveFileDialog
                 {
-                    FileName = $"SED_CustomData_{DateTime.Now:yyyyMMdd_hhmm}",
+                    FileName = $"SED_CustomData_{DateTime.Now:yyyyMMdd_HHmm}",
                     DefaultExt = ".pdf",
                     Filter = "PDF Files (*.pdf)|*.pdf",
                     InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
@@ -666,7 +666,7 @@ namespace ReportingApp.Controls
                                     row.RelativeItem().Text("CUSTOM DATA REPORT")
                                         .FontColor(QColors.White).Bold().FontSize(11);
                                     row.ConstantItem(150).AlignRight()
-                                        .Text(DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt"))
+                                        .Text(DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss"))
                                         .FontColor(QColors.White).FontSize(9);
                                 });
                             col.Item().Background("#162040").Padding(6)

@@ -8,6 +8,7 @@ using System.Windows.Media;
 using Microsoft.Data.SqlClient;
 using ReportingApp.Properties;
 using ReportingApp.Services;
+using ReportingApp.Views;
 
 namespace ReportingApp
 {
@@ -20,7 +21,7 @@ namespace ReportingApp
             InitializeComponent();
             try
             {
-                string p = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.ico");
+                string p = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.png");
                 if (System.IO.File.Exists(p)) Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(p));
             }
             catch { }
@@ -30,10 +31,10 @@ namespace ReportingApp
         {
             LoadSqlSettings();
             LoadShiftSettings();
-            LoadPrefsSettings();
             LoadPageVisibility();
             LoadValueModes();
             LoadLogs();
+            LoadSmsSettings();
         }
 
         private void BtnClose_Click(object sender, RoutedEventArgs e) => Close();
@@ -50,7 +51,7 @@ namespace ReportingApp
 
             string storedHash = Settings.Default.AppPasswordHash ?? "";
             bool isValid = string.IsNullOrWhiteSpace(storedHash)
-                ? oldPwd == "admin123"
+                ? string.IsNullOrWhiteSpace(oldPwd)
                 : SecurityHelper.VerifyPassword(oldPwd, storedHash);
 
             if (!isValid) { lblPwdError.Text = "Current password is incorrect!"; return; }
@@ -115,7 +116,37 @@ namespace ReportingApp
             catch (Exception ex)
             {
                 MessageBox.Show("Connection failed!\n\n" + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                AppLogger.Error("SQL", "Test failed: " + ex.Message);
+                AppLogger.Error("SQL", "Test failed: " + SanitizeLogMessage(ex.Message));
+            }
+        }
+
+        private void BtnBrowseTable_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string cs = BuildSqlConnectionString();
+                if (string.IsNullOrWhiteSpace(cs))
+                { MessageBox.Show("Enter Server and Database first!", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+
+                // Save current connection string so TableSelectWindow can use it
+                Settings.Default.SqlServerName = txtServer.Text.Trim();
+                Settings.Default.SqlDatabaseName = txtDatabase.Text.Trim();
+
+                var dlg = new TableSelectWindow { Owner = this };
+                dlg.ShowDialog();
+
+                if (!string.IsNullOrWhiteSpace(dlg.SelectedTable))
+                {
+                    // If multiple selected, join with comma
+                    if (dlg.SelectedTables.Count > 1)
+                        txtTable.Text = string.Join(", ", dlg.SelectedTables);
+                    else
+                        txtTable.Text = dlg.SelectedTable;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load tables:\n" + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -171,37 +202,12 @@ namespace ReportingApp
         }
 
         // ═══════════════════════════════════════════════════
-        //  TAB 4: PREFERENCES
+        //  TAB 4: PREFERENCES & BACKUP
         // ═══════════════════════════════════════════════════
-        private void LoadPrefsSettings()
+        private void BtnOpenPrefsBackup_Click(object sender, RoutedEventArgs e)
         {
-            txtRefreshInterval.Text = Settings.Default.RefreshIntervalSeconds.ToString();
-            txtRetentionDays.Text = Settings.Default.DataRetentionDays.ToString();
-        }
-
-        private void BtnSavePrefs_Click(object sender, RoutedEventArgs e)
-        {
-            if (!int.TryParse(txtRefreshInterval.Text, out int refresh) || refresh < 10)
-            { MessageBox.Show("Refresh interval must be at least 10 seconds.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
-            if (!int.TryParse(txtRetentionDays.Text, out int retention) || retention < 1)
-            { MessageBox.Show("Retention days must be at least 1.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
-            Settings.Default.RefreshIntervalSeconds = refresh;
-            Settings.Default.DataRetentionDays = retention;
-            Settings.Default.Save();
-            AppLogger.Info("Preferences", $"Refresh: {refresh}s, Retention: {retention} days");
-            MessageBox.Show("Preferences saved! Restart app for changes to take effect.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-
-        private void BtnReset_Click(object sender, RoutedEventArgs e)
-        {
-            if (MessageBox.Show("This will reset ALL settings including SQL, Email, and Shift settings.\n\nThe app will close after reset. Are you sure?",
-                "Reset Settings", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
-            {
-                Settings.Default.Reset(); Settings.Default.IsFirstRun = true; Settings.Default.Save();
-                AppLogger.Warning("Preferences", "All settings reset to default");
-                MessageBox.Show("Settings reset! The app will now close.\nPlease restart.", "Reset Complete", MessageBoxButton.OK, MessageBoxImage.Information);
-                Application.Current.Shutdown();
-            }
+            var window = new PreferencesBackupWindow { Owner = this };
+            window.ShowDialog();
         }
 
         // ═══════════════════════════════════════════════════
@@ -217,6 +223,10 @@ namespace ReportingApp
             tglCharts.IsChecked = IsVis(vis, "Charts", true);
             tglEmail.IsChecked = IsVis(vis, "Email", true);
             tglAutoReport.IsChecked = IsVis(vis, "AutoReport", true);
+            tglGaugeDashboard.IsChecked = IsVis(vis, "GaugeDashboard", true);
+            tglAnalytics.IsChecked = IsVis(vis, "Analytics", true);
+            tglSensorHealth.IsChecked = IsVis(vis, "SensorHealth", true);
+            tglDiagnostics.IsChecked = IsVis(vis, "Diagnostics", true);
         }
 
         private static bool IsVis(string s, string key, bool def)
@@ -229,7 +239,8 @@ namespace ReportingApp
         private void BtnSaveVisibility_Click(object sender, RoutedEventArgs e)
         {
             string vis = $"LiveData={tglLiveData.IsChecked};Trends={tglTrends.IsChecked};CustomData={tglCustomData.IsChecked};" +
-                         $"ShiftReport={tglShiftReport.IsChecked};Charts={tglCharts.IsChecked};Email={tglEmail.IsChecked};AutoReport={tglAutoReport.IsChecked}";
+                         $"ShiftReport={tglShiftReport.IsChecked};Charts={tglCharts.IsChecked};Email={tglEmail.IsChecked};AutoReport={tglAutoReport.IsChecked};" +
+                         $"GaugeDashboard={tglGaugeDashboard.IsChecked};Analytics={tglAnalytics.IsChecked};SensorHealth={tglSensorHealth.IsChecked};Diagnostics={tglDiagnostics.IsChecked}";
             Settings.Default.PageVisibility = vis; Settings.Default.Save();
             if (Application.Current.MainWindow is MainWindow mw) mw.ApplyPageVisibility();
             AppLogger.Info("Settings", "Page visibility updated");
@@ -307,6 +318,81 @@ namespace ReportingApp
         {
             if (MessageBox.Show("Clear all logs?", "Confirm", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             { AppLogger.Clear(); LoadLogs(); }
+        }
+
+        // ═══════════════════════════════════════════════════
+        //  TAB 8: SMS ALERTS
+        // ═══════════════════════════════════════════════════
+        private void LoadSmsSettings()
+        {
+            RefreshSmsRulesGrid();
+        }
+
+        private void RefreshSmsRulesGrid()
+        {
+            dgSmsRules.ItemsSource = null;
+            dgSmsRules.ItemsSource = AlertService.GetRules();
+        }
+
+        private void BtnAddSmsRule_Click(object sender, RoutedEventArgs e)
+        {
+            var rule = new AlertService.AlertRule
+            {
+                SensorName = "SensorName",
+                Condition = "Above",
+                Threshold = 100,
+                CooldownMinutes = 5,
+                IsEnabled = true
+            };
+            AlertService.AddRule(rule);
+            RefreshSmsRulesGrid();
+        }
+
+        private async void BtnTestSms_Click(object sender, RoutedEventArgs e)
+        {
+            lblSmsStatus.Text = "Sending...";
+            var config = new AlertService.SmsConfig
+            {
+                IsEnabled = chkSmsEnabled.IsChecked ?? false,
+                AccountSid = txtTwilioSid.Text?.Trim() ?? "",
+                AuthToken = txtTwilioToken.Password ?? "",
+                FromNumber = txtSmsFrom.Text?.Trim() ?? "",
+                ToNumbers = (txtSmsTo.Text ?? "").Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim()).ToArray()
+            };
+            AlertService.Configure(config);
+            var (success, message) = await AlertService.TestConnectionAsync();
+            lblSmsStatus.Text = message;
+        }
+
+        private void BtnSaveSms_Click(object sender, RoutedEventArgs e)
+        {
+            var config = new AlertService.SmsConfig
+            {
+                IsEnabled = chkSmsEnabled.IsChecked ?? false,
+                AccountSid = txtTwilioSid.Text?.Trim() ?? "",
+                AuthToken = txtTwilioToken.Password ?? "",
+                FromNumber = txtSmsFrom.Text?.Trim() ?? "",
+                ToNumbers = (txtSmsTo.Text ?? "").Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim()).ToArray()
+            };
+            AlertService.Configure(config);
+            AppLogger.Success("SMS", "SMS settings saved");
+            lblSmsStatus.Text = "Saved!";
+        }
+
+        // ═══════════════════════════════════════════════════
+        //  TAB 10: REPORT COMPARISON
+        // ═══════════════════════════════════════════════════
+        private void BtnReportComparison_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new ReportComparisonWindow { Owner = this };
+            window.ShowDialog();
+        }
+
+        private static string SanitizeLogMessage(string msg)
+        {
+            return System.Text.RegularExpressions.Regex.Replace(msg,
+                @"(Password|pwd|User Id|uid)\s*=\s*[^;]+",
+                "$1=***", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         }
     }
 }

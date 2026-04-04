@@ -22,7 +22,7 @@ namespace ReportingApp.Services
 
         public override string ToString()
         {
-            return $"[{Timestamp:yyyy-MM-dd hh:mm:ss tt}] [{Level}] [{Category}] {Message}";
+            return $"[{Timestamp:yyyy-MM-dd HH:mm:ss}] [{Level}] [{Category}] {Message}";
         }
     }
 

@@ -1,0 +1,840 @@
+<UserControl x:Class="ReportingApp.Controls.UcUserGuide"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#7aa2f7"/>
+            <Setter Property="Margin" Value="0,30,0,10"/>
+        </Style>
+        <Style x:Key="SubHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#c0caf5"/>
+            <Setter Property="Margin" Value="0,16,0,6"/>
+        </Style>
+        <Style x:Key="SubHeader2" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#a9b1d6"/>
+            <Setter Property="Margin" Value="0,10,0,4"/>
+        </Style>
+        <Style x:Key="BodyText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="#9aa5ce"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+            <Setter Property="Margin" Value="0,2,0,6"/>
+        </Style>
+        <Style x:Key="StepText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="#c0caf5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="22"/>
+            <Setter Property="Margin" Value="15,2,0,3"/>
+        </Style>
+        <Style x:Key="TipBox" TargetType="Border">
+            <Setter Property="Background" Value="#1a2740"/>
+            <Setter Property="BorderBrush" Value="#7aa2f7"/>
+            <Setter Property="BorderThickness" Value="0,0,3,0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="CornerRadius" Value="0,4,4,0"/>
+            <Setter Property="Margin" Value="0,8,0,12"/>
+        </Style>
+        <Style x:Key="WarnBox" TargetType="Border">
+            <Setter Property="Background" Value="#2a1a1a"/>
+            <Setter Property="BorderBrush" Value="#f7768e"/>
+            <Setter Property="BorderThickness" Value="0,0,3,0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="CornerRadius" Value="0,4,4,0"/>
+            <Setter Property="Margin" Value="0,8,0,12"/>
+        </Style>
+        <Style x:Key="FeatureCard" TargetType="Border">
+            <Setter Property="Background" Value="#16161e"/>
+            <Setter Property="BorderBrush" Value="#292e42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="18,12"/>
+            <Setter Property="Margin" Value="0,4,0,4"/>
+        </Style>
+        <Style x:Key="InfoBox" TargetType="Border">
+            <Setter Property="Background" Value="#1a2a1a"/>
+            <Setter Property="BorderBrush" Value="#34d399"/>
+            <Setter Property="BorderThickness" Value="0,0,3,0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="CornerRadius" Value="0,4,4,0"/>
+            <Setter Property="Margin" Value="0,8,0,12"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="30,20,30,30" MaxWidth="900">
+
+            <!-- TITLE -->
+            <TextBlock Text="SED Plant Reporting Dashboard" FontSize="24" FontWeight="Bold"
+                       Foreground="#e8f0ff" Margin="0,0,0,2"/>
+            <TextBlock Text="Complete User Guide &amp; Manual — Step by Step" FontSize="14"
+                       Foreground="#565f89" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <Border Background="#16161e" BorderBrush="#292e42" BorderThickness="1" CornerRadius="6" Padding="15,12" Margin="0,0,0,10">
+                <TextBlock Text="This guide explains every feature of the application in detail. If you are using the app for the first time, start with Section 1. For any specific feature, navigate to its section and follow the steps."
+                           Foreground="#9aa5ce" FontSize="11.5" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- TABLE OF CONTENTS -->
+            <TextBlock Text="TABLE OF CONTENTS" Style="{StaticResource SectionHeader}"/>
+            <Border Background="#16161e" BorderBrush="#292e42" BorderThickness="1" CornerRadius="6" Padding="15,12" Margin="0,0,0,5">
+                <StackPanel>
+                    <TextBlock Text="1.  Getting Started (First Time Setup)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="2.  Admin Password" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="3.  SQL Database Connection" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="4.  Trend Database Connection" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="5.  Main Dashboard &amp; Sidebar Navigation" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="6.  Live Data Monitoring" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="7.  Trends &amp; Historical Data" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="8.  Custom Data &amp; Reports (Excel/PDF Export)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="9.  Shift Reports" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="10. Charts (Bar Charts &amp; Pie Charts)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="11. Gauge Dashboard (Live Gauges)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="12. Analytics (Statistical Analysis)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="13. Sensor Health Monitoring" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="14. Diagnostics (System &amp; DB Health)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="15. Auto Report (Scheduled Reports)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="16. Email Settings (SMTP Configuration)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="17. Settings Hub (All Settings)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="18. Backup &amp; Restore" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="19. SMS Alerts Configuration" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="20. Report Comparison" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="21. Page Visibility (Show/Hide Pages)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="22. Value Mode (AVG vs LAST)" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="23. Application Logs" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="24. Common Problems &amp; Solutions" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                    <TextBlock Text="25. Glossary — Abbreviations &amp; Full Forms" Foreground="#7aa2f7" FontSize="12" FontWeight="SemiBold" Margin="0,4"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 1: FIRST TIME SETUP -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="1. Getting Started (First Time Setup)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="When you open the app for the first time, a setup wizard starts automatically. Follow these steps:" Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="Step 1: A 'Set Password' window appears immediately" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Enter an admin password — this password protects Settings, Auto Report, Email Settings, and other sensitive features" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: After setting the password, a 'SQL Settings' window appears" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Enter your SQL Server name and Database name" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Choose authentication — Windows Auth (recommended) or SQL Server Auth with username/password" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Click 'Test Connection' — a green message confirms the connection is working" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 7: Click 'Browse' to select your data table from the database" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 8: Click 'Save' — the main dashboard will open" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource WarnBox}">
+                <TextBlock Text="IMPORTANT: Remember your admin password! If forgotten, you cannot access Settings, Auto Report, or Email Settings. To change your password later, use Settings > Password tab."
+                           Foreground="#f4a0b0" FontSize="11" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 2: ADMIN PASSWORD -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="2. Admin Password" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="To change your admin password, follow these steps:" Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="Step 1: Click 'Settings' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Enter your current password when prompted" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Click OK — the Settings Hub window opens" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click the first tab labeled 'Password'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Type your current password in the 'Current Password' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Type your new password in the 'New Password' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 7: Type the same new password in the 'Confirm New Password' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 8: Click the 'Change Password' button" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="The password is now changed. Use the new password for all future logins." Style="{StaticResource BodyText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 3: SQL DATABASE -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="3. SQL Database Connection" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The app reads plant data from a SQL Server database. To configure the connection:" Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="Step 1: Click 'Settings' in the sidebar and enter your admin password" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: In the Settings Hub, click the 'SQL' tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Enter the SQL Server name or IP address in the 'SQL Server Name' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Examples: localhost, DESKTOP-ABC\\SQLEXPRESS, or 192.168.1.100" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Enter the database name in the 'Database Name' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Examples: SED_PlantDB, ProductionDB" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Enter the table or view name in the 'Table / View Name' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Or click 'Browse' to see a list of all available tables" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Choose authentication:" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      - Windows Auth: Uses your Windows account (recommended)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      - SQL Server Auth: Enter username and password" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 7: Click 'Test Connection'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Green message = Connection successful" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Red message = Connection failed — check server name and credentials" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 8: Click 'Save'" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TipBox}">
+                <TextBlock Text="TIP: The 'Browse' button loads all available tables and views from your database. You can select any table from the dropdown. Multiple tables can also be selected if needed."
+                           Foreground="#7dcfff" FontSize="11" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 4: TREND DATABASE -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="4. Trend Database Connection" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Trends page uses a separate database connection for time-series data." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="Step 1: Click 'Trends' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Click the Settings icon (gear) on the top-right of the Trends page" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Enter the Trend DB server name in the 'Trend DB Server' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Enter the database name in the 'Trend DB Name' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Enter the table name in the 'Trend Table' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Choose authentication (Windows or SQL Auth)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 7: Click 'Test Connection'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 8: Click 'Save' — the Trends page will load data" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource InfoBox}">
+                <TextBlock Text="NOTE: The Trend database can be different from the SQL database. Even if they are the same, you must configure it separately because the Trends page uses its own connection."
+                           Foreground="#7dcfff" FontSize="11" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 5: MAIN DASHBOARD -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="5. Main Dashboard &amp; Sidebar Navigation" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The main screen has four sections:" Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="HEADER (Top bar):" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Left: Hamburger menu (tri-line icon) — toggles sidebar show/hide" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Center: App title 'SED Plant Reporting Dashboard'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Right: Current date and time" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="SIDEBAR (Left panel):" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Contains all navigation buttons" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Bottom shows SQL connection status and database size" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Green dot = Connected, Pink dot = Disconnected" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - If DB size exceeds 90%, a blinking warning appears" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="CONTENT AREA (Center/Right):" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - The selected page from the sidebar is displayed here" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="FOOTER (Bottom bar):" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Left: Current Shift (A/B/C)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Center: Date and Time" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Right: 'Developed by SED AUTOMATION TEAM'" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TipBox}">
+                <TextBlock Text="TIP: The sidebar auto-hides after 10 minutes of inactivity. Click the tri-line icon at the top to show it again."
+                           Foreground="#7dcfff" FontSize="11" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 6: LIVE DATA -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="6. Live Data Monitoring" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Live Data page shows real-time sensor values from your SQL database." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="What you see:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Animated live strip at the top showing each sensor's latest value with visual effects" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Data table with the latest 100 records" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Last Update timestamp in the top-right corner" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Connection status in the footer (Connected / Disconnected)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Live Data' in the sidebar — data loads automatically" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Use the Refresh Interval dropdown to change how often data updates" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Options: 5 seconds, 10 seconds, 30 seconds, 1 minute, 5 minutes" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Click the 'Refresh' button to manually reload data at any time" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Data refreshes automatically at the selected interval." Style="{StaticResource BodyText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 7: TRENDS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="7. Trends &amp; Historical Data" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Trends page displays sensor data as line charts. It has two modes: Live and Historical." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="Two modes:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Live: Shows real-time data that updates automatically" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Historical: Shows past data for a selected date/time range" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="How to use Historical mode:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Trends' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Select the 'Historical' radio button" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Set the 'From' date and time (use date picker + hour/minute/AMPM dropdowns)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Set the 'To' date and time" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Click the 'Load Data' button — the chart will appear" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="How to use Live mode:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Select the 'Live' radio button — data starts streaming automatically" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Use the Pause/Play button to stop or resume the live feed" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Change the Range dropdown (5 min, 15 min, 30 min, 1 hour, 4 hours, 24 hours)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Chart controls:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Mouse scroll wheel to zoom in/out" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Left-click and drag to pan the chart" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Hover over the chart to see exact values via crosshair tooltip" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Line Style dropdown: Solid, Dashed, Dotted, Glow, Fill, Bar, Step, Scatter, and more" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Chart Style dropdown: Dark, Light, Grid, Minimal" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Multi Chart dropdown: Show 1, 2, or 3 charts at once" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Unit Filter dropdown: Filter sensors by unit type" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Export button to save chart data" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Configure button to set up the Trend database connection" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 8: CUSTOM DATA -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="8. Custom Data &amp; Reports (Excel/PDF Export)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Custom Data page lets you view data for a specific date and time range and export it to Excel or PDF." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Custom Data' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Set the 'From' date using the date picker" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Set the 'From' time using the Hour, Minute, and AM/PM dropdowns" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Set the 'To' date and time the same way" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Click 'Load Data' — results appear in the data grid with a SUM row at the bottom" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: After reviewing the data:" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      - Click 'Export Excel' to create a branded Excel file" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      - Click 'Export PDF' to create a branded PDF file" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 7: Choose a save location — the file will be created" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Data is aggregated by hour using AVG or LAST mode per column (configured in Settings > Value Mode)." Style="{StaticResource BodyText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 9: SHIFT REPORTS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="9. Shift Reports" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Shift Reports group data by shift (A, B, C) for easy review. A color-coded badge shows the current shift." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="Three viewing modes:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Current Shift: Shows data for the active shift (auto-detected)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Previous Shift: Shows data for the shift just ended" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Custom: Pick any date and shift combination manually" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Shift Report' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Select a mode — 'Current Shift' is selected by default" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Data loads automatically with a SUM row at the bottom" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="For Custom mode:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Select the 'Custom' radio button" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Pick a date using the date picker" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Select a shift from the dropdown (Shift A, B, or C)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click 'Load'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Export:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Click 'Export Excel' or 'Export PDF' to save the report" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - The page auto-refreshes every minute to detect shift changes" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="To configure shift times:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Go to Settings > Shifts tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Set start times for Shift A, B, and C (24-hour format)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Click 'Save Shifts'" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 10: CHARTS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="10. Charts (Hourly Bar Charts &amp; Pie Charts)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Charts page displays hourly charts for each sensor. Two chart types are available." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Charts' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Select a chart type — 'Bar Chart' or 'Pie Chart'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Select a date" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click 'Generate' or click 'Today' for a quick shortcut" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Bar Chart view:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Each sensor gets its own bar chart with 24 bars (one per hour)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - X-axis: Hours (00:00 to 23:00)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Y-axis: Average sensor value" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Hover over a bar to see the exact value" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Enter a Y-Max value and click 'Set' to override the Y-axis maximum and show a target line" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Pie Chart view:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Shows a donut chart with Target vs Achieved percentage" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Hourly mini-bars displayed below the donut" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 11: GAUGE DASHBOARD -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="11. Gauge Dashboard (Live Gauges)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Gauge Dashboard shows live sensor values as arc gauges." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="What you see:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Each sensor displayed as an arc gauge showing current value and percentage" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Sensor name, current value, and max value on each gauge" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Last Update timestamp in the top-right" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Gauge Dashboard' in the sidebar — gauges load automatically" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Use the Refresh Interval dropdown to set update frequency" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Options: 5 seconds, 10 seconds, 30 seconds, 1 minute, 5 minutes" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Use the Layout dropdown to change column count (2, 3, or 4 columns)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click 'Refresh' to manually reload data" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Gauges update automatically at the selected interval." Style="{StaticResource BodyText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 12: ANALYTICS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="12. Analytics (Statistical Analysis)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Analytics page provides advanced statistical analysis with four tools." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Analytics' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Click the 'Analyze' button — this loads the last 1000 records from the database" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Click one of the four tabs to view results" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Tab 1 — Control Charts (SPC):" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Statistical Process Control charts for each sensor" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Shows Mean, UCL (Upper Control Limit), LCL (Lower Control Limit), UWL, LWL lines" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Out-of-control points are highlighted in red" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Warning points are highlighted in yellow" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Tab 2 — Correlation Matrix:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Pearson correlation matrix between all numeric sensors" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Values range from -1 to +1 (closer to +/-1 = stronger correlation)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Strong correlations (|r| > 0.7) are listed separately below the matrix" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Tab 3 — Predictive Analytics:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Linear regression and moving average predictions for each sensor" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Shows: Trend direction, Predicted value, Confidence %, R-squared" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Trend direction: Increasing (green), Decreasing (red), Stable (yellow)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Tab 4 — Custom Formulas:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Create calculated columns using a formula" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Syntax: [ColumnName] with operators +, -, *, / and functions ABS(), SQRT(), ROUND()" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Enter a Formula Name, type the formula, and click 'Add Formula'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Common formula templates are listed for quick use" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 13: SENSOR HEALTH -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="13. Sensor Health Monitoring" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Sensor Health page monitors the status of all sensors and identifies problems." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="What you see:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Summary bar at the top showing counts: Online, Warning, Critical, Offline" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - DataGrid with columns: Status, Sensor Name, Current Value, Min, Max, Avg, Range, Samples, Health Bar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Last Update timestamp in the top-right" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Status meanings:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Online (green): Sensor is working correctly" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Warning (yellow): Current value is more than 2 standard deviations from the mean" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Critical (red): Sensor value is stuck (no variation)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Offline (gray): Less than 50% of rows have data for this sensor" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Sensor Health' in the sidebar — data loads automatically" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Check the summary bar for overall sensor counts" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Review the DataGrid — sensors with Warning or Critical status need attention" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click 'Refresh' to reload data manually (auto-refreshes every 10 seconds)" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 14: DIAGNOSTICS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="14. Diagnostics (System &amp; DB Health)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Diagnostics page helps troubleshoot system, database, and application issues." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Diagnostics' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Click one of the three tabs to view results" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Data auto-refreshes every 15 seconds" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Click 'Refresh All' to manually reload all tabs" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Tab 1 — System Health:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Machine name, OS, process count, uptime" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - CPU, Memory, Disk, and App Memory gauges with color-coded bars" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Green = under 50%, Yellow = 50-80%, Red = over 80%" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Tab 2 — Database:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Connection status, database name, server version" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Latency, table count, total row count, last query time" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Tab 3 — Logs:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Table showing the last 200 log entries (Time, Level, Category, Message)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click 'Export Report' to save a full diagnostics report as a text file" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 15: AUTO REPORT -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="15. Auto Report (Scheduled Reports)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Auto Report automatically generates reports on a schedule." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to set up:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Auto Report' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Enter the admin password when prompted" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Turn the 'Auto Report Generation' toggle ON" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Set the 'Report Generation Time':" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Select Hour (1-12)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Select Minute (00, 15, 30, 45)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Select AM or PM" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Choose 'Report Frequency':" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Daily: One report every day" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Weekly: One report every week" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Monthly: One report every month" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Choose 'Report Format':" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Excel Only, PDF Only, or Both" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 7: Click 'Browse' under 'Report Save Location' to select a folder" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      This is where generated reports will be saved" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 8: Turn 'Auto Email Report' ON if you also want reports emailed" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      (Email Settings must be configured first — see Section 16)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 9: Click 'Save'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 10: Reports will now be generated automatically at the scheduled time" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TipBox}">
+                <TextBlock Text="TIP: The 'Generate Report Now' button lets you create a report immediately without waiting for the schedule. This is useful for testing that reports are generated correctly."
+                           Foreground="#7dcfff" FontSize="11" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 16: EMAIL SETTINGS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="16. Email Settings (SMTP Configuration)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Email Settings allow reports to be sent via email. SMTP must be configured first." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to set up:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Email Settings' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Enter the admin password" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Choose an Email Provider:" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Gmail: smtp.gmail.com, Port 587, SSL ON" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Outlook: smtp.office365.com, Port 587, SSL ON" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Custom SMTP: Enter your own server details" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Enter your email in the 'Sender Email' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Example: mycompany@gmail.com" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Enter a display name in the 'Sender Name' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Example: SED Plant Reports" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Enter the app password in the 'App Password' field" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      For Gmail: Go to Google Account > Security > App Passwords > Generate" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      A regular password will NOT work" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 7: Enter an email signature in the 'Email Signature' field (optional)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 8: Enter a custom message in 'Custom Email Message' (optional)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      This message will appear in every auto-report email" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 9: Enter recipient email(s) in 'Receiver Email(s) — TO' and click 'Add'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      You can add multiple recipients one by one" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 10: Optionally add CC and BCC emails (comma separated)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 11: Click 'Test Email'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      If 'Test email sent successfully' appears, everything is correct" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      If an error appears, check your SMTP settings" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 12: Click 'Save'" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource WarnBox}">
+                <TextBlock Text="GMAIL USERS: You cannot use your regular Gmail password. You must generate an 'App Password': Google Account > Security > Turn ON 2-Step Verification > App Passwords > Generate new > Select 'Mail' > Copy and paste it here."
+                           Foreground="#f4a0b0" FontSize="11" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 17: SETTINGS HUB -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="17. Settings Hub (All Settings)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="The Settings Hub contains all configuration options in one place." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to open:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click 'Settings' in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Enter the admin password" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: The Settings Hub opens with 9 tabs" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Tab descriptions:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  Tab 1 - Password: Change the admin password" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  Tab 2 - SQL: Database connection settings (server, database, table, auth)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  Tab 3 - Shifts: Configure shift start/end times" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  Tab 4 - Preferences: App preferences and backup settings" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  Tab 5 - Pages: Show/hide pages in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  Tab 6 - Value Mode: Choose AVG or LAST value for shift reports" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  Tab 7 - Logs: View application activity logs" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  Tab 8 - SMS Alerts: Configure SMS notifications via Twilio" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  Tab 9 - Comparison: Open the report comparison tool" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 18: BACKUP & RESTORE -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="18. Backup &amp; Restore" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Backup creates a copy of your database data for safekeeping." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to create a backup:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Go to Settings > Preferences tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Click 'Open Preferences &amp; Backup'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: In the new window, go to the 'Backup' tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Set the backup folder — click 'Browse' to choose a folder" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Three backup options are available:" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      'Backup Now': Creates a .bak file of the SQL database" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      'CSV Backup': Exports data in CSV format" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      'Archive Now': Moves old data to an archive table" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Click the desired button — the backup file is created" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Auto Backup setup:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Check 'Enable Auto Backup'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Set 'Backup Time' in 24-hour format (e.g., 02:00 for 2 AM)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Set 'Retention (days)' — backups older than this are deleted" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click 'Save'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Viewing backup history:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Go to the 'Backup History' tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: All backup files are listed with name, size, and date" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Click 'Open Folder' to open the backup folder in File Explorer" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Select a file and click 'Delete Selected' to remove it" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Data Archival setup:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Check 'Enable Auto Archive'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Set 'Archive data older than (days)' (e.g., 90)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Old data is automatically moved to a TableName_Archive table" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TipBox}">
+                <TextBlock Text="TIP: After creating a backup, check the 'Backup History' tab to verify the file was created. Use 'Open Folder' to access the backup files directly."
+                           Foreground="#7dcfff" FontSize="11" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 19: SMS ALERTS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="19. SMS Alerts Configuration" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="SMS Alerts send notifications when sensor values reach critical levels (uses Twilio)." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to set up:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Go to Settings > SMS Alerts tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Check 'Enable SMS Alerts'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Enter your Twilio Account SID" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Enter your Twilio Auth Token" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Enter the 'From Number' (your Twilio phone number, e.g., +1234567890)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Enter recipient phone numbers in 'To Numbers' (one per line)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 7: Click 'Test SMS' to send a test message" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 8: Click 'Save'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Adding alert rules:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Click '+ Add Rule'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Select a sensor" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Set the condition (Greater Than / Less Than)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Enter the threshold value" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Set cooldown time (minutes — only one SMS per this interval)" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Toggle the rule ON or OFF" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 20: REPORT COMPARISON -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="20. Report Comparison" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Report Comparison lets you compare data from two different time periods." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Go to Settings > Comparison tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Click 'Open Report Comparison'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: A new comparison window opens" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Select the first date range" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 5: Select the second date range to compare against" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 6: Comparison results are displayed with changes highlighted" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 21: PAGE VISIBILITY -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="21. Page Visibility (Show/Hide Pages)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Page Visibility controls which pages appear in the sidebar." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Go to Settings > Pages tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Each page has a toggle switch" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      ON = Page is visible in the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      OFF = Page is hidden from the sidebar" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Toggle the pages you want to show or hide" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click 'Save Visibility'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Pages that can be toggled:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  - Live Data, Trends, Custom Data, Shift Report" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  - Charts, Email Settings, Auto Report" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 22: VALUE MODE -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="22. Value Mode (AVG vs LAST)" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Value Mode determines which value type is shown for each column in shift reports." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="Two modes are available:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  AVG: The average of all values recorded during the shift" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  LAST: The last recorded value at the end of the shift" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="How to use:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Go to Settings > Value Mode tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Select AVG or LAST for each column" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Click 'Set All AVG' to set all columns to AVG" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Click 'Set All LAST' to set all columns to LAST" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Click 'Save Modes'" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Shift Reports will now display values based on the selected mode." Style="{StaticResource BodyText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 23: APP LOGS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="23. Application Logs" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Application Logs record all app activities and errors." Style="{StaticResource BodyText}"/>
+                    <TextBlock Text="How to view:" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="Step 1: Go to Settings > Logs tab" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 2: Logs are displayed in a table" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Columns: Time, Level, Category, Message" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="      Levels: INFO, SUCCESS, ERROR, WARNING" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 3: Click 'Refresh' to load the latest logs" Style="{StaticResource StepText}"/>
+                    <TextBlock Text="Step 4: Click 'Clear Logs' to delete all logs" Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 24: COMMON PROBLEMS -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="24. Common Problems &amp; Solutions" Style="{StaticResource SectionHeader}"/>
+            <Border Style="{StaticResource FeatureCard}">
+                <StackPanel>
+                    <TextBlock Text="Problem: SQL Connection Failed" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  Solution: Verify the server name, ensure SQL Server is running, check if firewall port 1433 is open." Style="{StaticResource StepText}"/>
+                    <TextBlock Text="  If using SQL Auth, verify the username and password are correct." Style="{StaticResource StepText}"/>
+                    <TextBlock Margin="0,8,0,0" Text="Problem: Trend Connection Failed" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  Solution: Check the Trend DB settings — server, database, and table name. If SQL and Trend DB are the same, enter the same details in both." Style="{StaticResource StepText}"/>
+                    <TextBlock Margin="0,8,0,0" Text="Problem: Email Test Failed" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  Solution: For Gmail, use an App Password (not your regular password). Check the SMTP server and port. Verify SSL/TLS is enabled." Style="{StaticResource StepText}"/>
+                    <TextBlock Margin="0,8,0,0" Text="Problem: Reports Not Generating" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  Solution: Verify the SQL connection is working. Check the table name is correct. Ensure the save folder path exists." Style="{StaticResource StepText}"/>
+                    <TextBlock Margin="0,8,0,0" Text="Problem: Forgot Admin Password" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  Solution: If you forgot the admin password, Settings cannot be accessed. You will need to reinstall the app or manually delete the settings file." Style="{StaticResource StepText}"/>
+                    <TextBlock Margin="0,8,0,0" Text="Problem: DB Size Warning (90%+)" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  Solution: Create a backup (Settings > Preferences > Backup), archive old data, or increase the database size in SQL Server." Style="{StaticResource StepText}"/>
+                    <TextBlock Margin="0,8,0,0" Text="Problem: App Running Slowly" Style="{StaticResource SubHeader2}"/>
+                    <TextBlock Text="  Solution: Increase the data refresh interval (Settings > Preferences). Archive old data from the database. Check system resources (Diagnostics page)." Style="{StaticResource StepText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- SECTION 25: GLOSSARY -->
+            <!-- ═══════════════════════════════════════════ -->
+            <TextBlock Text="25. Glossary — Abbreviations &amp; Full Forms" Style="{StaticResource SectionHeader}"/>
+            <Border Background="#16161e" BorderBrush="#292e42" BorderThickness="1" CornerRadius="6" Padding="15,12" Margin="0,4,0,4">
+                <StackPanel>
+                    <TextBlock Text="The following abbreviations are used throughout the application. Refer to this section if you are unsure about any term." Foreground="#9aa5ce" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Company &amp; Product" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,10,0,6"/>
+                    <TextBlock Text="SED        — Spray Engineering Devices Ltd." Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="SEDL       — Spray Engineering Devices Limited (company logo)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="ISO        — International Organization for Standardization" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+
+                    <TextBlock Text="Database &amp; SQL" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,14,0,6"/>
+                    <TextBlock Text="SQL        — Structured Query Language (database query language)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="DB         — Database" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="Auth       — Authentication (login verification)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="IP         — Internet Protocol (network address)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+
+                    <TextBlock Text="SPC — Statistical Process Control (Analytics)" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,14,0,6"/>
+                    <TextBlock Text="SPC        — Statistical Process Control (quality control method)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="UCL        — Upper Control Limit (maximum acceptable value)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="LCL        — Lower Control Limit (minimum acceptable value)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="UWL        — Upper Warning Limit (approaching upper limit)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="LWL        — Lower Warning Limit (approaching lower limit)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="SD         — Standard Deviation (measure of data spread)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="R²         — R-Squared (coefficient of determination — prediction accuracy)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="MA         — Moving Average (smoothed average over time)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="Z-Score    — Standard Score (how far a value is from the mean)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+
+                    <TextBlock Text="Statistical Terms" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,14,0,6"/>
+                    <TextBlock Text="AVG        — Average (mean of all values)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="LAST       — Last Value (most recent recorded sample)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="SUM        — Summation (total of all values)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="Min        — Minimum (smallest value in dataset)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="Max        — Maximum (largest value in dataset)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="ABS        — Absolute Value (positive value ignoring sign)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="SQRT       — Square Root" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="ROUND      — Round (round number to specified decimals)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="Corr       — Correlation (relationship between two variables)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="Pearson    — Pearson Correlation Coefficient (strength of linear relationship)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+
+                    <TextBlock Text="Email &amp; Communication" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,14,0,6"/>
+                    <TextBlock Text="SMTP       — Simple Mail Transfer Protocol (email sending protocol)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="SSL        — Secure Sockets Layer (encryption protocol)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="TLS        — Transport Layer Security (modern encryption protocol)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="SMS        — Short Message Service (text messaging)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="SID        — Session Identifier (Twilio Account SID)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="API        — Application Programming Interface (software communication)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="CC         — Carbon Copy (email secondary recipients)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="BCC        — Blind Carbon Copy (hidden email recipients)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="HTML       — HyperText Markup Language (web page format)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+
+                    <TextBlock Text="File Formats &amp; Export" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,14,0,6"/>
+                    <TextBlock Text="CSV        — Comma-Separated Values (plain text spreadsheet format)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="PDF        — Portable Document Format (fixed-layout document)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="XLSX       — Excel Open XML Spreadsheet format" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text=".bak       — Backup file (SQL database backup)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+
+                    <TextBlock Text="Security" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,14,0,6"/>
+                    <TextBlock Text="DPAPI      — Data Protection API (Windows encryption for passwords)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="PBKDF2     — Password-Based Key Derivation Function 2 (password hashing)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+
+                    <TextBlock Text="System &amp; Diagnostics" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,14,0,6"/>
+                    <TextBlock Text="CPU        — Central Processing Unit (main processor)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="RAM        — Random Access Memory (temporary memory)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="HDD        — Hard Disk Drive (storage device)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="OS         — Operating System (e.g., Windows)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="MB         — Megabytes (1,024 KB)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="GB         — Gigabytes (1,024 MB)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="ms         — Milliseconds (1/1000 of a second)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+
+                    <TextBlock Text="Technology &amp; Frameworks" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,14,0,6"/>
+                    <TextBlock Text="WPF        — Windows Presentation Foundation (UI framework)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="UI         — User Interface (what you see on screen)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="XAML       — Extensible Application Markup Language (UI definition)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="RGB        — Red Green Blue (color model)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="ARGB       — Alpha Red Green Blue (color model with transparency)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                    <TextBlock Text="Hex        — Hexadecimal (base-16 number system, used for colors)" Foreground="#c0caf5" FontSize="11" Margin="0,1"/>
+                </StackPanel>
+            </Border>
+
+            <!-- QUICK REFERENCE -->
+            <TextBlock Text="QUICK REFERENCE — Sidebar Buttons" Style="{StaticResource SectionHeader}"/>
+            <Border Background="#16161e" BorderBrush="#292e42" BorderThickness="1" CornerRadius="6" Padding="15,12" Margin="0,4,0,4">
+                <StackPanel>
+                    <TextBlock Text="Live Data        — Real-time sensor values" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Trends           — Historical data line charts" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Custom Data      — Custom queries and export" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Shift Report     — Shift-wise data summary" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Charts           — Hourly bar charts" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Gauge Dashboard  — Live circular gauges" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Analytics        — Statistical analysis" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Sensor Health    — Sensor status cards" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Diagnostics      — System and DB health check" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Auto Report      — Scheduled report generation (password required)" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Email Settings   — SMTP email config (password required)" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Settings         — All settings hub (password required)" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="Help / Guide     — This guide" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                    <TextBlock Text="About Us         — App information" Foreground="#c0caf5" FontSize="11.5" Margin="0,2"/>
+                </StackPanel>
+            </Border>
+
+            <!-- FOOTER -->
+            <Border Background="#16161e" BorderBrush="#292e42" BorderThickness="1" CornerRadius="6" Padding="15,12" Margin="0,25,0,0">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="SED Plant Reporting Dashboard" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Developed by SED AUTOMATION TEAM" Foreground="#565f89" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                    <TextBlock Text="Spray Engineering Devices Ltd. | www.sprayengineering.com" Foreground="#565f89" FontSize="9" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

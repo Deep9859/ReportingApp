@@ -29,7 +29,7 @@ namespace ReportingApp
             InitializeComponent();
             try
             {
-                string p = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.ico");
+                string p = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.png");
                 if (File.Exists(p)) Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(p));
             }
             catch { }
@@ -250,7 +250,7 @@ namespace ReportingApp
                 foreach (DataRow row in data.Rows)
                 {
                     DataRow nr = finalData.NewRow();
-                    nr["Hour"] = row["Hour"] == DBNull.Value ? "" : Convert.ToDateTime(row["Hour"]).ToString("dd-MM-yyyy hh:mm tt");
+                    nr["Hour"] = row["Hour"] == DBNull.Value ? "" : Convert.ToDateTime(row["Hour"]).ToString("dd-MM-yyyy HH:mm");
                     foreach (DataColumn col in data.Columns)
                         if (col.ColumnName != "Hour") nr[col.ColumnName] = row[col.ColumnName];
                     finalData.Rows.Add(nr);
@@ -258,7 +258,7 @@ namespace ReportingApp
                 data = finalData;
 
                 string fmt = Settings.Default.AutoReportFormat ?? "Both";
-                string ts = DateTime.Now.ToString("yyyyMMdd_hhmm");
+                string ts = DateTime.Now.ToString("yyyyMMdd_HHmm");
                 string folder = string.IsNullOrWhiteSpace(Settings.Default.AutoReportPath)
                     ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "AutoReports")
                     : Settings.Default.AutoReportPath;
@@ -277,7 +277,7 @@ namespace ReportingApp
                     GeneratePdf(data, pdfPath, from, to);
                 }
 
-                Settings.Default.AutoReportLastRun = DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
+                Settings.Default.AutoReportLastRun = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
                 Settings.Default.Save();
 
                 AppLogger.Success("AutoReport", $"Report generated: {fmt}");
@@ -306,7 +306,7 @@ namespace ReportingApp
                 .Font.SetFontColor(XLColor.White).Fill.SetBackgroundColor(XLColor.FromHtml("#1a3a5c"))
                 .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
 
-            ws.Cell(3, 1).Value = $"Period: {from:dd-MM-yyyy hh:mm tt} to {to:dd-MM-yyyy hh:mm tt}  |  Records: {data.Rows.Count}";
+            ws.Cell(3, 1).Value = $"Period: {from:dd-MM-yyyy HH:mm} to {to:dd-MM-yyyy HH:mm}  |  Records: {data.Rows.Count}";
             ws.Range(3, 1, 3, totalCols).Merge();
             ws.Cell(3, 1).Style.Font.SetBold(true).Font.SetFontSize(11).Fill.SetBackgroundColor(XLColor.FromHtml("#1a3a5c"))
                 .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -356,11 +356,11 @@ namespace ReportingApp
                             });
                             row.AutoItem().AlignRight().Column(c => {
                                 c.Item().Text("REPORT").FontSize(13).Bold().FontColor(QColors.White);
-                                c.Item().Text(DateTime.Now.ToString("dd-MM-yyyy hh:mm tt")).FontSize(9).FontColor("#B0C4DE");
+                                c.Item().Text(DateTime.Now.ToString("dd-MM-yyyy HH:mm")).FontSize(9).FontColor("#B0C4DE");
                             });
                         });
                         col.Item().Background("#162040").Padding(8)
-                            .Text($"Period: {from:dd-MM-yyyy hh:mm tt} to {to:dd-MM-yyyy hh:mm tt}  |  Records: {rowCount}")
+                            .Text($"Period: {from:dd-MM-yyyy HH:mm} to {to:dd-MM-yyyy HH:mm}  |  Records: {rowCount}")
                             .FontSize(10).Bold().FontColor("#162040");
                     });
 
@@ -437,7 +437,7 @@ namespace ReportingApp
 
 <table width='100%'><tr><td style='background:#2C5282;padding:10px 25px;'>
 <div style='color:white;font-size:15px;font-weight:bold;'>Auto Generated Report</div>
-<div style='color:#B0C4DE;font-size:11px;'>{DateTime.Now:dd-MM-yyyy hh:mm:ss tt}</div></td></tr></table>
+<div style='color:#B0C4DE;font-size:11px;'>{DateTime.Now:dd-MM-yyyy HH:mm:ss}</div></td></tr></table>
 
 <table width='100%'><tr><td style='background:#F0F8FF;padding:25px;border:1px solid #B0C4DE;border-top:none;'>
 
@@ -447,10 +447,10 @@ namespace ReportingApp
 
 <div style='background:#D6E8F8;padding:15px;border-radius:6px;margin:15px 0;border-left:4px solid #1A3A5C;'>
 <table style='font-size:13px;color:#1A3A5C;'>
-<tr><td style='padding:3px 15px 3px 0;font-weight:bold;'>Period:</td><td>{from:dd-MM-yyyy hh:mm tt} to {to:dd-MM-yyyy hh:mm tt}</td></tr>
+<tr><td style='padding:3px 15px 3px 0;font-weight:bold;'>Period:</td><td>{from:dd-MM-yyyy HH:mm} to {to:dd-MM-yyyy HH:mm}</td></tr>
 <tr><td style='padding:3px 15px 3px 0;font-weight:bold;'>Records:</td><td>{records}</td></tr>
 <tr><td style='padding:3px 15px 3px 0;font-weight:bold;'>Format:</td><td>{Settings.Default.AutoReportFormat}</td></tr>
-<tr><td style='padding:3px 15px 3px 0;font-weight:bold;'>Generated:</td><td>{DateTime.Now:dd-MM-yyyy hh:mm:ss tt}</td></tr>
+<tr><td style='padding:3px 15px 3px 0;font-weight:bold;'>Generated:</td><td>{DateTime.Now:dd-MM-yyyy HH:mm:ss}</td></tr>
 </table></div>
 
 <p style='color:#333;font-size:13px;'>Please find the report file(s) attached with this email.</p>

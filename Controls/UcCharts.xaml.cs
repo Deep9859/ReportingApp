@@ -50,7 +50,7 @@ namespace ReportingApp.Controls
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             dpDate.SelectedDate = DateTime.Today;
-            lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
+            lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
             GenerateHourlyChart();
         }
 
@@ -121,7 +121,7 @@ namespace ReportingApp.Controls
                 lblNoData.Visibility = Visibility.Collapsed;
                 scrollCharts.Visibility = Visibility.Visible;
                 lblStatus.Text = $"{selectedDate:dd MMM yyyy}  •  {_sensorNames.Length} sensors";
-                lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
+                lblTime.Text = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
 
                 RenderAllCharts();
             }

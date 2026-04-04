@@ -1,0 +1,254 @@
+<Window x:Class="ReportingApp.PreferencesBackupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SED - Preferences &amp; Backup" Height="520" Width="600"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#0a1020" Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#e8f0ff"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#8ab0e0"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="BtnGreen" TargetType="Button">
+            <Setter Property="Background" Value="#60a5fa"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="3" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#36A05A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="BtnRed" TargetType="Button">
+            <Setter Property="Background" Value="#ef4444"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="3" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#dc2626"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="BtnNavy" TargetType="Button">
+            <Setter Property="Background" Value="#1e3a5f"/>
+            <Setter Property="Foreground" Value="#e8f0ff"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="3" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#2563eb"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#080c1a" Padding="15,12">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="pack://application:,,,/SEDL.png" Height="30" Width="60" Stretch="Uniform" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Preferences &amp; Backup" Foreground="#e8f0ff" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Tabs -->
+        <TabControl Grid.Row="1" Margin="0,5,0,0">
+            <TabItem Header=" Preferences ">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="App Preferences" Style="{StaticResource SectionTitle}"/>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Data Refresh Interval (sec)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="txtRefreshInterval" Height="32"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Data Retention (days)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="txtRetentionDays" Height="32"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Minimum 10 seconds. Default: 60 seconds."
+                                   Foreground="#2a4060" FontSize="9.5" Margin="0,0,0,14"/>
+                        <Button Content="Save Preferences" Style="{StaticResource BtnGreen}"
+                                Width="160" HorizontalAlignment="Left" Margin="0,0,0,14"
+                                Click="BtnSavePrefs_Click"/>
+                        <Border BorderBrush="#f472b6" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+                            <StackPanel>
+                                <Button Content="Reset All Settings to Default" Style="{StaticResource BtnRed}"
+                                        Width="260" HorizontalAlignment="Left" Click="BtnReset_Click"/>
+                                <TextBlock Text="Warning: This will reset ALL settings and close the app!"
+                                           Foreground="#f472b6" FontSize="10" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header=" Backup ">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,16">
+                        <TextBlock Text="Auto Backup &amp; Data Archival" Style="{StaticResource SectionTitle}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <CheckBox x:Name="chkAutoBackup" Content=" Enable Auto Backup"
+                                      Foreground="#e8f0ff" FontSize="12" FontWeight="Bold"/>
+                        </StackPanel>
+                        <TextBlock Text="Backup Folder" Style="{StaticResource FieldLabel}"/>
+                        <DockPanel Margin="0,0,0,10">
+                            <Button Content="Browse" DockPanel.Dock="Right" Style="{StaticResource BtnNavy}"
+                                    Padding="10,0" Margin="5,0,0,0" Click="BtnBrowseBackup_Click"/>
+                            <TextBox x:Name="txtBackupFolder" Height="32"/>
+                        </DockPanel>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Backup Time (24h)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="txtBackupTime" Height="32" Text="02:00"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Retention (days)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="txtRetentionDays2" Height="32" Text="30"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border BorderBrush="#162040" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,5,0,10">
+                            <StackPanel>
+                                <TextBlock Text="Data Archival" Foreground="#7aa2f7" FontSize="13" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <CheckBox x:Name="chkAutoArchive" Content=" Enable Auto Archive"
+                                              Foreground="#e8f0ff" FontSize="12"/>
+                                </StackPanel>
+                                <TextBlock Text="Archive data older than (days)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="txtArchiveDays" Height="32" Text="90" Width="120" Margin="0,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Backup Now" Style="{StaticResource BtnGreen}"
+                                    Margin="0,0,8,0" Click="BtnBackupNow_Click"/>
+                            <Button Content="CSV Backup" Style="{StaticResource BtnNavy}"
+                                    Margin="0,0,8,0" Click="BtnCsvBackup_Click"/>
+                            <Button Content="Archive Now" Style="{StaticResource BtnNavy}"
+                                    Click="BtnArchiveNow_Click"/>
+                            <TextBlock x:Name="lblBackupStatus" Text="" Foreground="#34d399"
+                                       VerticalAlignment="Center" FontSize="11" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header=" Backup History ">
+                <Grid Margin="15,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Backup Files" Foreground="#e8f0ff" FontSize="13" FontWeight="Bold"
+                                   VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <Button Content="Refresh" Style="{StaticResource BtnNavy}" Padding="10,3"
+                                Margin="0,0,8,0" Click="BtnRefreshBackups_Click"/>
+                        <Button Content="Open Folder" Style="{StaticResource BtnNavy}" Padding="10,3"
+                                Click="BtnOpenBackupFolder_Click"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" x:Name="dgBackups" AutoGenerateColumns="False" IsReadOnly="True"
+                              FontSize="11" RowHeight="28" ColumnHeaderHeight="30"
+                              Background="#0c1224" Foreground="#e8f0ff"
+                              RowBackground="#0e1428" AlternatingRowBackground="#0a1020"
+                              BorderBrush="#162040" BorderThickness="1.5">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#080c1a"/>
+                                <Setter Property="Foreground" Value="#8ab0e0"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding" Value="8,5"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="File Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Size" Binding="{Binding Size}" Width="90"/>
+                            <DataGridTextColumn Header="Created" Binding="{Binding Created, StringFormat=dd-MM-yyyy HH:mm}" Width="140"/>
+                            <DataGridTextColumn Header="Type" Binding="{Binding Extension}" Width="70"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="Delete Selected" Style="{StaticResource BtnRed}" Padding="10,3"
+                                Margin="0,0,8,0" Click="BtnDeleteBackup_Click"/>
+                        <TextBlock x:Name="lblHistoryStatus" Text="" Foreground="#8ab0e0"
+                                   VerticalAlignment="Center" FontSize="11"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#0c1224" BorderBrush="#162040" BorderThickness="0,1,0,0" Padding="16,0">
+            <Button Content="Close" Style="{StaticResource BtnNavy}"
+                    Width="90" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Click="BtnClose_Click"/>
+        </Border>
+    </Grid>
+</Window>

@@ -34,7 +34,7 @@ namespace ReportingApp.Views
             InitializeComponent();
             try
             {
-                string p = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.ico");
+                string p = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SEDL.png");
                 if (System.IO.File.Exists(p))
                     Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(p));
             }

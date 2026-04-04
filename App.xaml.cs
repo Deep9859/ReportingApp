@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using System.Windows;
 using ReportingApp.Properties;
 using ReportingApp.Services;
@@ -24,6 +25,12 @@ namespace ReportingApp
                     "Error:\n\n" + ex.Exception.Message,
                     "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 ex.Handled = true;
+            };
+
+            TaskScheduler.UnobservedTaskException += (s, ex) =>
+            {
+                AppLogger.Error("App", "Unobserved task error: " + ex.Exception.InnerException?.Message);
+                ex.SetObserved();
             };
 
             base.OnStartup(e);

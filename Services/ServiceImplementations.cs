@@ -41,11 +41,11 @@ namespace ReportingApp.Services
             await using var conn = new SqlConnection(cs);
             await conn.OpenAsync(cancellationToken);
 
-            // Find DateTime column using parameterized query
+            // Find DateTime column using validated table name
             DataTable schema = new();
-            using (var sda = new SqlDataAdapter("SELECT TOP 1 * FROM [@TableName]", conn))
+            string safeTable = SecurityHelper.SanitizeSqlIdentifier(tableName);
+            using (var sda = new SqlDataAdapter($"SELECT TOP 1 * FROM {safeTable}", conn))
             {
-                sda.SelectCommand.Parameters.AddWithValue("@TableName", tableName);
                 sda.Fill(schema);
             }
 
@@ -312,7 +312,7 @@ namespace ReportingApp.Services
             {
                 column.Item().Text(title)
                     .FontSize(20).Bold().FontColor(Colors.Blue.Darken2);
-                column.Item().Text($"Generated: {DateTime.Now:dd-MM-yyyy hh:mm:ss tt}")
+                column.Item().Text($"Generated: {DateTime.Now:dd-MM-yyyy HH:mm:ss}")
                     .FontSize(10).FontColor(Colors.Grey.Medium);
                 column.Item().PaddingBottom(10);
             });

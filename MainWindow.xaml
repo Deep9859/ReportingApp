@@ -31,7 +31,7 @@
                 <!-- Logo and Title -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button x:Name="BtnToggleSidebar" Content="☰" Width="32" Height="32"
-                            Background="Transparent" Foreground="#7aa2f7" BorderThickness="0"
+                            Background="Transparent" Foreground="{StaticResource AccentBlue}" BorderThickness="0"
                             FontSize="18" FontWeight="Bold" Cursor="Hand" Click="BtnToggleSidebar_Click"
                             ToolTip="Toggle Navigation Menu" Margin="0,0,8,0"/>
                     <Image Source="SEDL.png" Width="50" Height="50" Stretch="Uniform" Margin="0,0,14,0" VerticalAlignment="Center"/>
@@ -40,7 +40,7 @@
                                    Foreground="{StaticResource TextPrimary}" 
                                    FontSize="16" FontWeight="SemiBold"/>
                         <TextBlock Text="Spray Engineering Devices Ltd." 
-                                   Foreground="#6b7394" 
+                                   Foreground="{StaticResource TextMuted}" 
                                    FontSize="10" FontWeight="Medium" Margin="0,1,0,0"/>
                     </StackPanel>
                 </StackPanel>
@@ -75,8 +75,8 @@
                     </Grid.RowDefinitions>
                     
                     <!-- Sidebar Header -->
-                    <Border Grid.Row="0" Background="#1a1b26" Padding="15,12" BorderBrush="#292e42" BorderThickness="0,0,0,1">
-                        <TextBlock Text="MAIN MENU" Foreground="#7aa2f7" 
+                    <Border Grid.Row="0" Background="{StaticResource StripBg}" Padding="15,12" BorderBrush="{StaticResource BorderDark}" BorderThickness="0,0,0,1">
+                        <TextBlock Text="MAIN MENU" Foreground="{StaticResource AccentBlue}" 
                                    FontSize="11" FontWeight="Bold"/>
                     </Border>
                     
@@ -129,6 +129,42 @@
                         </StackPanel>
                     </Button>
 
+                    <!-- Gauge Dashboard Button -->
+                    <Button x:Name="BtnGaugeDashboard" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnGaugeDashboard_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔘" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Gauge Dashboard" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Analytics Button -->
+                    <Button x:Name="BtnAnalytics" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnAnalytics_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🧮" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Analytics" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Sensor Health Button -->
+                    <Button x:Name="BtnSensorHealth" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnSensorHealth_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="💚" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Sensor Health" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Diagnostics Button -->
+                    <Button x:Name="BtnDiagnostics" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnDiagnostics_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔧" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Diagnostics" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
                     <!-- Separator -->
                     <Border Height="1" Background="{StaticResource BorderDark}" Margin="15,20"/>
 
@@ -162,6 +198,15 @@
                     <!-- Separator -->
                     <Border Height="1" Background="{StaticResource BorderDark}" Margin="15,20"/>
 
+                    <!-- Help / Guide Button -->
+                    <Button x:Name="BtnUserGuide" Style="{StaticResource MenuButtonStyle}" 
+                            Click="BtnUserGuide_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📖" FontSize="14" Margin="0,0,10,0"/>
+                            <TextBlock Text="Help / Guide" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
                     <!-- About Us Button -->
                     <Button x:Name="BtnAboutUs" Style="{StaticResource MenuButtonStyle}" 
                             Click="BtnAboutUs_Click">
@@ -174,18 +219,30 @@
                     </ScrollViewer>
 
                     <!-- Connection Status at Sidebar Bottom -->
-                    <Border Grid.Row="2" Background="#141620" BorderBrush="#292e42" BorderThickness="0,1,0,0" Padding="12,10">
+                    <Border Grid.Row="2" Background="{StaticResource WindowBg}" BorderBrush="{StaticResource BorderDark}" BorderThickness="0,1,0,0" Padding="12,10">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                <Ellipse x:Name="sidebarSqlIndicator" Width="7" Height="7" Fill="#565f89" Margin="0,0,6,0"/>
+                                <Ellipse x:Name="sidebarSqlIndicator" Width="7" Height="7" Fill="{StaticResource TextMuted}" Margin="0,0,6,0"/>
                                 <TextBlock x:Name="sidebarSqlStatus" Text="SQL: Disconnected" 
-                                           Foreground="#6b7394" FontSize="9" FontWeight="SemiBold"/>
+                                           Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"/>
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <Ellipse x:Name="sidebarTrendIndicator" Width="7" Height="7" Fill="#565f89" Margin="0,0,6,0"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock Text="📊" FontSize="9" Margin="0,0,4,0"/>
+                                <TextBlock x:Name="sidebarSqlDbSize" Text="SQL DB: --" 
+                                           Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <Ellipse x:Name="sidebarTrendIndicator" Width="7" Height="7" Fill="{StaticResource TextMuted}" Margin="0,0,6,0"/>
                                 <TextBlock x:Name="sidebarTrendStatus" Text="Trend: Disconnected" 
-                                           Foreground="#6b7394" FontSize="9" FontWeight="SemiBold"/>
+                                           Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"/>
                             </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock Text="📊" FontSize="9" Margin="0,0,4,0"/>
+                                <TextBlock x:Name="sidebarTrendDbSize" Text="Trend DB: --" 
+                                           Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <TextBlock x:Name="sidebarDbWarning" Text="" Foreground="#f7768e"
+                                       FontSize="9" FontWeight="Bold" Visibility="Collapsed"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -203,7 +260,6 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 

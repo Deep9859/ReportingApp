@@ -30,32 +30,6 @@ namespace ReportingApp.Services
     }
 
     /// <summary>
-    /// Interface for email operations.
-    /// </summary>
-    public interface IEmailService
-    {
-        /// <summary>
-        /// Sends an email with optional attachments.
-        /// </summary>
-        Task<bool> SendEmailAsync(
-            string subject,
-            string body,
-            string[]? recipients = null,
-            string[]? attachments = null,
-            CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Tests the email configuration.
-        /// </summary>
-        Task<(bool Success, string Message)> TestConnectionAsync(CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Validates email configuration.
-        /// </summary>
-        bool ValidateConfiguration();
-    }
-
-    /// <summary>
     /// Interface for data export operations.
     /// </summary>
     public interface IExportService
@@ -78,31 +52,4 @@ namespace ReportingApp.Services
             CancellationToken cancellationToken = default);
     }
 
-    /// <summary>
-    /// Interface for authentication operations.
-    /// </summary>
-    public interface IAuthenticationService
-    {
-        /// <summary>
-        /// Validates user credentials.
-        /// </summary>
-        Task<(bool Success, int AttemptsRemaining, bool IsLockedOut)> ValidatePasswordAsync(
-            string password,
-            CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Sets a new password.
-        /// </summary>
-        bool SetPassword(string newPassword);
-
-        /// <summary>
-        /// Checks if the account is locked out.
-        /// </summary>
-        bool IsLockedOut(out TimeSpan remainingTime);
-
-        /// <summary>
-        /// Gets the current login attempt count.
-        /// </summary>
-        int GetLoginAttempts();
-    }
 }
